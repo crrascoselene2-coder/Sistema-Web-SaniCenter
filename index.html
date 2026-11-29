@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SaniCenter — Sistema Web de Gestión de Pedidos, Control de Stock, Comprobantes y Créditos</title>
+  <title>SaniCenter — Sistema de Pedidos, Inventario, Boletas y Créditos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,166 +11,162 @@
 </head>
 <body>
   <div class="app-layout">
-    <!-- SIDEBAR NAVIGATION -->
+    <!-- MENÚ LATERAL -->
     <aside class="sidebar">
       <div class="brand-header">
         <div class="brand-logo">
           <div class="brand-logo-icon">SC</div>
           <span>SANICENTER</span>
         </div>
-        <div class="brand-subtitle">Sistema Web de Gestión de Pedidos, Control de Stock, Comprobantes y Créditos</div>
+        <div class="brand-subtitle">Pedidos, Inventario, Boletas y Créditos en un solo lugar</div>
       </div>
 
-      <div class="nav-section-label">Módulos del Sistema (UML)</div>
+      <div class="nav-section-label">Menú Principal</div>
       <nav class="nav-menu">
         <button class="nav-btn active" data-module="mod-cotizaciones" onclick="switchModule('mod-cotizaciones')">
           <span>1. Cotizaciones y Pedidos</span>
-          <span class="nav-badge" id="nav-badge-cot">3</span>
+          <span class="nav-badge" id="nav-badge-cot">2</span>
         </button>
         <button class="nav-btn" data-module="mod-caja" onclick="switchModule('mod-caja')">
           <span>2. Caja, Boletas y Créditos</span>
           <span class="nav-badge" id="nav-badge-deu">3</span>
         </button>
         <button class="nav-btn" data-module="mod-despacho" onclick="switchModule('mod-despacho')">
-          <span>3. Alistado y Despacho</span>
+          <span>3. Preparación y Entregas</span>
           <span class="nav-badge" id="nav-badge-ped">1</span>
         </button>
         <button class="nav-btn" data-module="mod-recepcion" onclick="switchModule('mod-recepcion')">
-          <span>4. Recepción y Stock (USD)</span>
-          <span class="nav-badge" id="nav-badge-tc">T.C.</span>
+          <span>4. Ingreso de Mercadería</span>
+          <span class="nav-badge" id="nav-badge-tc">S/3.75</span>
         </button>
         <button class="nav-btn" data-module="mod-catalogo" onclick="switchModule('mod-catalogo')">
-          <span>5. Catálogo y Proveedores</span>
+          <span>5. Productos y Proveedores</span>
           <span class="nav-badge" id="nav-badge-cat">8</span>
         </button>
         <button class="nav-btn" data-module="mod-gerencia" onclick="switchModule('mod-gerencia')">
-          <span>6. Reportes e Incidencias</span>
-          <span class="nav-badge">ON</span>
+          <span>6. Reportes y Reclamos</span>
+          <span class="nav-badge">Ver</span>
         </button>
       </nav>
 
       <div class="role-card">
-        <div class="role-card-tag" id="active-role-tag">ROL ACTIVO: VENDEDOR</div>
+        <div class="role-card-tag" id="active-role-tag">USUARIO ACTUAL: VENDEDOR</div>
         <div class="role-card-name" id="active-role-user">Carlos Mendoza (Sala de Ventas)</div>
-        <div class="role-card-desc" id="active-role-obj">ON1: Reducir 90% cotizaciones perdidas y quiebres de stock en tiempo real.</div>
+        <div class="role-card-desc" id="active-role-obj">Atiende clientes en tienda, calcula cajas exactas y verifica productos disponibles al instante.</div>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="main-workspace">
-      <!-- TOPBAR -->
+      <!-- BARRA SUPERIOR -->
       <header class="topbar">
         <div>
-          <h1 class="topbar-title" id="topbar-title">Gestión de Cotizaciones y Pedidos en Tienda</h1>
-          <p class="topbar-subtitle" id="topbar-subtitle">CUS: Registrar Pedido • Consultar/Mantener Cliente • Consultar Catálogo y Stock • Diseño Personalizado • Cancelación</p>
+          <h1 class="topbar-title" id="topbar-title">Cotizaciones y Pedidos en Tienda</h1>
+          <p class="topbar-subtitle" id="topbar-subtitle">Prepara cotizaciones con cálculo automático de cajas, registra clientes, guarda diseños a medida o anota cancelaciones.</p>
         </div>
         <div class="topbar-controls">
-          <span class="badge badge-success">● Stock en Tiempo Real: Sincronizado</span>
-          <select id="role-selector" class="form-control" onchange="onRoleChange(this.value)" aria-label="Cambiar Rol de Actor">
-            <option value="Vendedor">Actor: Vendedor (Carlos Mendoza)</option>
-            <option value="Jefe de Ventas">Actor: Jefe de Ventas (Laura Salvatierra)</option>
-            <option value="Almacenero">Actor: Almacenero (Jorge Quispe)</option>
-            <option value="Gerente">Actor: Gerente General (Ing. Roberto Paredes)</option>
+          <span class="badge badge-success">● Inventario al día</span>
+          <select id="role-selector" class="form-control" onchange="onRoleChange(this.value)" aria-label="Cambiar perfil de usuario">
+            <option value="Vendedor">Vendedor (Carlos Mendoza)</option>
+            <option value="Jefe de Ventas">Jefe de Ventas (Laura Salvatierra)</option>
+            <option value="Almacenero">Almacenero (Jorge Quispe)</option>
+            <option value="Gerente">Gerente (Ing. Roberto Paredes)</option>
           </select>
-          <button class="btn btn-secondary btn-sm" onclick="resetSeedData()" title="Restaurar los datos ficticios iniciales">↺ Restaurar Datos Ficticios</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetSeedData()" title="Volver a cargar los ejemplos iniciales">↺ Reiniciar ejemplos</button>
         </div>
       </header>
 
       <!-- =================================================================== -->
-      <!-- MÓDULO 1: COTIZACIONES Y PEDIDOS EN TIENDA (ROL: VENDEDOR)          -->
+      <!-- 1. COTIZACIONES Y PEDIDOS EN TIENDA                                 -->
       <!-- =================================================================== -->
       <section id="mod-cotizaciones" class="module-view active">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-title">COTIZACIONES VIGENTES</div>
+            <div class="kpi-title">COTIZACIONES LISTAS</div>
             <div class="kpi-value" id="kpi-cot-vigentes">2 Activas</div>
-            <div class="kpi-sub">Listas para facturación en Caja</div>
+            <div class="kpi-sub">Esperando confirmación en Caja</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">ÁREA + 10% DESPERDICIO</div>
+            <div class="kpi-title">ÁREA + 10% POR CORTES</div>
             <div class="kpi-value" id="kpi-cot-area">0.00 m² (0 Cajas)</div>
-            <div class="kpi-sub">Redondeo automático a caja completa</div>
+            <div class="kpi-sub">Redondeado a cajas completas</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">CRÉDITO DISPONIBLE CLIENTE</div>
+            <div class="kpi-title">CRÉDITO DISPONIBLE DEL CLIENTE</div>
             <div class="kpi-value" id="kpi-cot-credito">S/ 11,346.60</div>
-            <div class="kpi-sub" id="kpi-cot-credito-sub">Línea: S/ 15,000 • Deuda: S/ 3,653.40</div>
+            <div class="kpi-sub" id="kpi-cot-credito-sub">Límite: S/ 15,000 • Debe: S/ 3,653.40</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">TOTAL COTIZACIÓN ACTUAL</div>
+            <div class="kpi-title">TOTAL DE ESTA COTIZACIÓN</div>
             <div class="kpi-value" id="kpi-cot-total">S/ 0.00</div>
-            <div class="kpi-sub">Verificación en tiempo real (&lt; 2s)</div>
+            <div class="kpi-sub">Precios y existencias actualizados</div>
           </div>
         </div>
 
-        <!-- 1. Consultar Cliente y Mantener Cliente -->
+        <!-- 1. Datos del Cliente -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
-              <span>1. Datos del Cliente y Condición Crediticia (CUS: Consultar Cliente / «extend» Mantener Cliente)</span>
-              <span class="badge badge-info" id="client-type-badge">Corporativo Activo</span>
+              <span>1. Datos del Cliente</span>
+              <span class="badge badge-info" id="client-type-badge">Cliente Corporativo</span>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="openClientModal()">✎ Mantener / Nuevo Cliente</button>
+            <button class="btn btn-secondary btn-sm" onclick="openClientModal()">+ Registrar Nuevo Cliente</button>
           </div>
           <div class="form-grid">
             <div class="form-group">
-              <label for="cot-client-select">Buscar Cliente (DNI / RUC / Razón Social)</label>
+              <label for="cot-client-select">Elegir Cliente (DNI, RUC o Nombre)</label>
               <select id="cot-client-select" class="form-control" onchange="onSelectQuotationClient()"></select>
             </div>
             <div class="form-group">
-              <label>Documento (DNI / RUC)</label>
+              <label>Número de DNI o RUC</label>
               <input type="text" id="cot-client-doc" class="form-control" readonly />
             </div>
             <div class="form-group">
-              <label>Teléfono de Contacto</label>
+              <label>Teléfono</label>
               <input type="text" id="cot-client-phone" class="form-control" readonly />
             </div>
             <div class="form-group">
-              <label for="cot-payment-mode">Modalidad de Pago Solicitada</label>
+              <label for="cot-payment-mode">¿Cómo pagará el cliente?</label>
               <select id="cot-payment-mode" class="form-control">
-                <option value="Crédito">Crédito Comercial (30 días)</option>
-                <option value="Contado">Contado (Efectivo / Transferencia)</option>
+                <option value="Crédito">A Crédito (30 días)</option>
+                <option value="Contado">Al Contado (Efectivo / Transferencia)</option>
               </select>
             </div>
           </div>
         </div>
 
-        <!-- 2. Constructor de Cotización + Diseño Personalizado + Cancelación -->
+        <!-- 2. Productos + Diseño a Medida + Cancelación -->
         <div class="grid-2col">
-          <!-- Left: Catalog selector & Quotation items table -->
           <div>
             <div class="card">
               <div class="card-header">
-                <div class="card-title">2. Constructor de Cotización y Stock Real (+10% Desperdicio Automático)</div>
-                <span class="badge badge-brand">RN: Redondeo hacia arriba por caja</span>
+                <div class="card-title">2. Elegir Productos y Calcular Cajas</div>
+                <span class="badge badge-brand">Incluye +10% extra por cortes</span>
               </div>
               <div class="form-grid" style="margin-bottom: 14px;">
                 <div class="form-group" style="grid-column: span 2;">
-                  <label for="cot-prod-select">Seleccionar Revestimiento / Porcelanato / Accesorio (Stock en Tiempo Real)</label>
+                  <label for="cot-prod-select">Producto disponible en tienda</label>
                   <select id="cot-prod-select" class="form-control" onchange="updateQuotationCalcPreview()"></select>
                 </div>
                 <div class="form-group">
-                  <label for="cot-area-input" id="cot-qty-label">Área Neta Requerida (m²)</label>
+                  <label for="cot-area-input" id="cot-qty-label">Metros cuadrados (m²)</label>
                   <input type="number" id="cot-area-input" class="form-control" value="28" min="0.5" step="0.5" oninput="updateQuotationCalcPreview()" />
                 </div>
                 <div class="form-group" style="justify-content: flex-end;">
-                  <button class="btn btn-primary" onclick="addItemToCurrentQuotation()">+ Agregar a Cotización</button>
+                  <button class="btn btn-primary" onclick="addItemToCurrentQuotation()">+ Agregar Producto</button>
                 </div>
               </div>
 
-              <div class="banner banner-info" id="cot-calc-preview" style="margin-top:0; margin-bottom: 14px;">
-                <span>Cálculo en vivo: 28.00 m² + 10% desperdicio = 30.80 m² → <strong>22 cajas</strong> (1.44 m²/caja)</span>
-                <span id="cot-stock-alert" class="badge badge-success">Stock Real Suficiente</span>
-              </div>
+              <div class="banner banner-info" id="cot-calc-preview" style="margin-top:0; margin-bottom: 14px;"></div>
 
               <div class="table-container">
                 <table>
                   <thead>
                     <tr>
-                      <th>Código / Producto</th>
-                      <th>Color / Lote</th>
-                      <th>Stock Real</th>
-                      <th>Área + 10%</th>
+                      <th>Producto</th>
+                      <th>Color y Lote</th>
+                      <th>Disponibles</th>
+                      <th>Área (+10%)</th>
                       <th>Cajas / Und.</th>
                       <th>Subtotal</th>
                       <th></th>
@@ -181,19 +177,19 @@
               </div>
 
               <div class="banner banner-brand">
-                <span>Regla de Negocio: Todo cálculo de revestimiento adiciona +10% de desperdicio redondeado a caja completa.</span>
+                <span>El sistema agrega 10% extra por cortes y redondea hacia arriba para que no falten piezas.</span>
                 <div style="display:flex; align-items:center; gap:12px;">
                   <strong style="font-size:15px;" id="cot-draft-total-label">TOTAL: S/ 0.00</strong>
-                  <button class="btn btn-primary" onclick="saveNewQuotation()">✓ Emitir Cotización y Enviar a Caja</button>
+                  <button class="btn btn-primary" onclick="saveNewQuotation()">✓ Guardar Cotización y Enviar a Caja</button>
                 </div>
               </div>
             </div>
 
-            <!-- Listado de Cotizaciones Registradas -->
+            <!-- Cotizaciones Guardadas -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Historial de Cotizaciones en Tienda (CUS: Buscar Cotización / Cancelar / Enviar a Caja)</div>
-                <input type="text" id="filter-cot-input" class="form-control" style="max-width:240px;" placeholder="Filtrar por código o cliente..." oninput="renderQuotationsList()" />
+                <div class="card-title">Cotizaciones Guardadas</div>
+                <input type="text" id="filter-cot-input" class="form-control" style="max-width:240px;" placeholder="Buscar por código o cliente..." oninput="renderQuotationsList()" />
               </div>
               <div class="table-container">
                 <table>
@@ -202,11 +198,11 @@
                       <th>N° Cotización</th>
                       <th>Fecha</th>
                       <th>Cliente</th>
-                      <th>Diseño Pers.</th>
-                      <th>Modalidad</th>
+                      <th>Diseño a Medida</th>
+                      <th>Pago</th>
                       <th>Total</th>
                       <th>Estado</th>
-                      <th>Acciones</th>
+                      <th>Opciones</th>
                     </tr>
                   </thead>
                   <tbody id="cot-history-tbody"></tbody>
@@ -215,75 +211,73 @@
             </div>
           </div>
 
-          <!-- Right Column: Diseño Personalizado & Registro de Cancelación -->
+          <!-- Columna Derecha: Diseño a Medida y Cancelación -->
           <div>
-            <!-- 3. Elaborar Diseño Personalizado -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">3. Diseño Personalizado</div>
-                <span class="badge badge-brand">«extend» Activo</span>
+                <div class="card-title">3. Diseño a Medida del Ambiente</div>
+                <span class="badge badge-brand">Opcional</span>
               </div>
               <p style="font-size:12px; color:var(--sc-text-secondary); margin-bottom:12px;">
-                Cuando ningún modelo de exhibición estándar satisface al cliente, registre las medidas del ambiente y vincule el boceto a la cotización:
+                Si el cliente trae las medidas de su piso o pared, ingrésalas aquí para calcular los metros cuadrados exactos:
               </p>
               <div class="form-grid" style="margin-bottom: 10px;">
                 <div class="form-group">
-                  <label for="dis-largo">Largo del Ambiente (m)</label>
+                  <label for="dis-largo">Largo (metros)</label>
                   <input type="number" id="dis-largo" class="form-control" value="6.0" min="0.1" step="0.1" oninput="calcCustomDesignArea()" />
                 </div>
                 <div class="form-group">
-                  <label for="dis-ancho">Ancho del Ambiente (m)</label>
+                  <label for="dis-ancho">Ancho (metros)</label>
                   <input type="number" id="dis-ancho" class="form-control" value="7.0" min="0.1" step="0.1" oninput="calcCustomDesignArea()" />
                 </div>
               </div>
               <div class="form-group" style="margin-bottom: 10px;">
-                <label for="dis-estilo">Estilo y Combinación Personalizada</label>
+                <label for="dis-estilo">Estilo elegido por el cliente</label>
                 <input type="text" id="dis-estilo" class="form-control" value="Porcelanato Marmolado Calacatta + Listelo Inox" />
               </div>
               <div class="form-group" style="margin-bottom: 12px;">
-                <label for="dis-boceto">Código de Boceto Adjunto</label>
-                <input type="text" id="dis-boceto" class="form-control" value="Boceto #B-25 (Plano 2D Ambiente)" />
+                <label for="dis-boceto">Referencia o dibujo guardado</label>
+                <input type="text" id="dis-boceto" class="form-control" value="Dibujo #B-25 (Plano del ambiente)" />
               </div>
               <div class="summary-list" style="margin-bottom: 12px;">
                 <div class="summary-row">
-                  <span>Área Neta Calculada:</span>
+                  <span>Área exacta del ambiente:</span>
                   <strong id="dis-area-neta">42.00 m²</strong>
                 </div>
                 <div class="summary-row highlight">
-                  <span>Área con +10% Desperdicio:</span>
+                  <span>Área recomendada (+10% por cortes):</span>
                   <span id="dis-area-desp">46.20 m²</span>
                 </div>
               </div>
               <button class="btn btn-secondary" style="width:100%;" onclick="applyCustomDesignToQuotation()">
-                📐 Vincular Diseño y Aplicar Área al Cotizador
+                📐 Usar estas medidas en la cotización
               </button>
             </div>
 
-            <!-- 4. Registrar Cancelación de Cotización -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">4. Registro de Cancelación</div>
-                <span class="badge badge-danger">«extend» Rechazo</span>
+                <div class="card-title">4. Cancelar una Cotización</div>
+                <span class="badge badge-danger">Si el cliente no compra</span>
               </div>
               <p style="font-size:12px; color:var(--sc-text-secondary); margin-bottom:12px;">
-                Si el cliente decide no comprar, es obligatorio tipificar el motivo de rechazo para el análisis gerencial:
+                Si el cliente decide no llevar los productos, anota el motivo para mejorar nuestras ofertas:
               </p>
               <div class="form-group" style="margin-bottom: 10px;">
-                <label for="can-cot-select">Cotización Vigente a Cancelar</label>
+                <label for="can-cot-select">Cotización a cancelar</label>
                 <select id="can-cot-select" class="form-control"></select>
               </div>
               <div class="form-group" style="margin-bottom: 12px;">
-                <label for="can-motivo-select">Motivo de Cancelación (Obligatorio)</label>
+                <label for="can-motivo-select">¿Por qué canceló el cliente?</label>
                 <select id="can-motivo-select" class="form-control">
-                  <option value="">-- Seleccione motivo tipificado --</option>
-                  <option value="Cliente posterga inicio de obra / remodelación">Cliente posterga inicio de obra / remodelación</option>
-                  <option value="Comparación de precio en proyectos > 100 m²">Comparación de precio en proyectos &gt; 100 m²</option>
-                  <option value="Falta de stock inmediato en tono / lote requerido">Falta de stock inmediato en tono / lote requerido</option>
-                  <option value="Pedido de formato especial a importación">Pedido de formato especial a importación</option>
+                  <option value="">-- Elige un motivo --</option>
+                  <option value="El cliente postergó su obra o remodelación">El cliente postergó su obra o remodelación</option>
+                  <option value="Está comparando precios para obra grande">Está comparando precios para obra grande</option>
+                  <option value="No había suficiente cantidad del mismo tono">No había suficiente cantidad del mismo tono</option>
+                  <option value="Busca una medida especial por encargo">Busca una medida especial por encargo</option>
                 </select>
               </div>
               <button class="btn btn-danger" style="width:100%;" onclick="cancelSelectedQuotation()">
-                ✕ Registrar Cancelación de Cotización
+                ✕ Marcar como Cancelada
               </button>
             </div>
           </div>
@@ -291,85 +285,84 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- MÓDULO 2: CAJA, COMPROBANTES, ACCESORIOS Y CRÉDITOS (JEFE VENTAS)   -->
+      <!-- 2. CAJA, BOLETAS DE VENTA Y CRÉDITOS                                -->
       <!-- =================================================================== -->
       <section id="mod-caja" class="module-view">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-title">COMPROBANTES EMITIDOS</div>
+            <div class="kpi-title">BOLETAS EMITIDAS</div>
             <div class="kpi-value" id="kpi-caja-boletas">2 Boletas</div>
-            <div class="kpi-sub">Serie B001 • Reserva atómica de stock</div>
+            <div class="kpi-sub">Con productos descontados al instante</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">TOTAL FACTURADO</div>
+            <div class="kpi-title">TOTAL VENDIDO</div>
             <div class="kpi-value" id="kpi-caja-facturado">S/ 6,437.40</div>
-            <div class="kpi-sub">Incluye accesorios anexados en alistado</div>
+            <div class="kpi-sub">Incluye accesorios agregados después</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">ACCESORIOS ANEXADOS</div>
+            <div class="kpi-title">ACCESORIOS AGREGADOS</div>
             <div class="kpi-value" id="kpi-caja-accesorios">+ S/ 168.00</div>
-            <div class="kpi-sub">Consolidados en el mismo comprobante</div>
+            <div class="kpi-sub">Sumados a la misma boleta del cliente</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">CARTERA DE CRÉDITOS ACTIVA</div>
+            <div class="kpi-title">POR COBRAR A CLIENTES</div>
             <div class="kpi-value" id="kpi-caja-deuda">S/ 9,913.40</div>
-            <div class="kpi-sub">0% omisiones de crédito en accesorios</div>
+            <div class="kpi-sub">Todo registrado sin olvidar accesorios</div>
           </div>
         </div>
 
-        <!-- 1. Recuperación de Cotización y Emisión de Boleta de Venta -->
+        <!-- 1. Emitir Boleta -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
-              <span>1. Recuperación de Cotización, Revalidación en Tiempo Real y Emisión de Boleta (CUS: Registrar Venta y Emitir Comprobante)</span>
+              <span>1. Cobrar Cotización y Emitir Boleta de Venta</span>
             </div>
-            <span class="badge badge-success">✓ Revalidación Atómica de Stock Activa</span>
+            <span class="badge badge-success">✓ Revisa existencias antes de emitir</span>
           </div>
           <div class="form-grid" style="margin-bottom: 14px;">
             <div class="form-group" style="grid-column: span 2;">
-              <label for="caja-cot-select">Buscar Cotización Vigente («include» Buscar Cotización)</label>
+              <label for="caja-cot-select">Elegir Cotización lista para cobrar</label>
               <select id="caja-cot-select" class="form-control" onchange="onSelectCajaQuotation()"></select>
             </div>
             <div class="form-group">
-              <label for="caja-modalidad">Modalidad de Pago Confirmada</label>
+              <label for="caja-modalidad">Forma de Pago</label>
               <select id="caja-modalidad" class="form-control">
-                <option value="Crédito">Crédito Comercial (Genera Deuda)</option>
-                <option value="Contado">Contado (Cancelado en Caja)</option>
+                <option value="Crédito">A Crédito (Queda como cuenta por cobrar)</option>
+                <option value="Contado">Al Contado (Pagado en caja)</option>
               </select>
             </div>
             <div class="form-group" style="justify-content: flex-end;">
-              <button class="btn btn-dark" onclick="emitirBoletaDesdeCotizacion()">🧾 Revalidar Stock y Emitir Boleta B001</button>
+              <button class="btn btn-dark" onclick="emitirBoletaDesdeCotizacion()">🧾 Confirmar Venta y Emitir Boleta</button>
             </div>
           </div>
           <div id="caja-cot-preview"></div>
         </div>
 
         <div class="grid-2col">
-          <!-- 2. Agregar Accesorios Complementarios a Pedido en Alistado -->
           <div>
             <div class="card">
               <div class="card-header">
-                <div class="card-title">2. Anexar Accesorios Complementarios a Pedido Activo (CUS: Agregar Accesorios a Pedido)</div>
-                <span class="badge badge-warning">Unifica Boleta y Deuda</span>
+                <div class="card-title">2. Agregar Accesorios Extra a un Pedido</div>
+                <span class="badge badge-warning">Todo en la misma boleta</span>
               </div>
               <p style="font-size:12px; color:var(--sc-text-secondary); margin-bottom:12px;">
-                Permite incorporar pegamento, fraguas o crucetas solicitadas durante el alistado directamente dentro del mismo pedido y comprobante, acumulando la deuda si es a crédito:
+                Si el cliente pide pegamento, fragua o crucetas mientras recogen su pedido en almacén, agrégalos aquí para sumarlos a la misma boleta y a su cuenta:
               </p>
               <div class="form-grid" style="margin-bottom: 14px;">
                 <div class="form-group">
-                  <label for="acc-pedido-select">Buscar Pedido («include» Buscar Pedido)</label>
+                  <label for="acc-pedido-select">Elegir Pedido del Cliente</label>
                   <select id="acc-pedido-select" class="form-control" onchange="renderSelectedOrderForAccessory()"></select>
                 </div>
                 <div class="form-group">
-                  <label for="acc-prod-select">Accesorio Complementario</label>
+                  <label for="acc-prod-select">Accesorio a agregar</label>
                   <select id="acc-prod-select" class="form-control"></select>
                 </div>
                 <div class="form-group">
-                  <label for="acc-qty-input">Cantidad (Bolsas / Cajas)</label>
+                  <label for="acc-qty-input">Cantidad</label>
                   <input type="number" id="acc-qty-input" class="form-control" value="4" min="1" step="1" />
                 </div>
                 <div class="form-group" style="justify-content: flex-end;">
-                  <button class="btn btn-primary" onclick="anexarAccesorioAPedido()">+ Anexar al Mismo Pedido</button>
+                  <button class="btn btn-primary" onclick="anexarAccesorioAPedido()">+ Sumar al Pedido</button>
                 </div>
               </div>
 
@@ -377,10 +370,10 @@
                 <table>
                   <thead>
                     <tr>
-                      <th>Origen / Ítem en Boleta</th>
-                      <th>Color / Lote</th>
-                      <th>Estado Stock</th>
-                      <th>Cant.</th>
+                      <th>Producto en la Boleta</th>
+                      <th>Color y Lote</th>
+                      <th>Estado</th>
+                      <th>Cantidad</th>
                       <th>Importe</th>
                     </tr>
                   </thead>
@@ -389,10 +382,9 @@
               </div>
             </div>
 
-            <!-- Historial de Boletas Emitidas -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Comprobantes Emitidos (Boletas de Venta Serie B001)</div>
+                <div class="card-title">Historial de Boletas Emitidas</div>
               </div>
               <div class="table-container">
                 <table>
@@ -402,10 +394,10 @@
                       <th>Pedido</th>
                       <th>Fecha</th>
                       <th>Cliente</th>
-                      <th>Modalidad</th>
-                      <th>Base + Acc.</th>
+                      <th>Pago</th>
+                      <th>Detalle</th>
                       <th>Total</th>
-                      <th>Comprobante</th>
+                      <th>Ver</th>
                     </tr>
                   </thead>
                   <tbody id="caja-ventas-tbody"></tbody>
@@ -414,15 +406,14 @@
             </div>
           </div>
 
-          <!-- 3. Registro de Deuda a Crédito -->
           <div>
             <div class="card">
               <div class="card-header">
-                <div class="card-title">3. Cuentas por Cobrar (CUS: Registrar Deuda a Crédito)</div>
-                <span class="badge badge-warning">«extend» Crédito</span>
+                <div class="card-title">3. Cuentas por Cobrar (Créditos)</div>
+                <span class="badge badge-warning">Control de saldos</span>
               </div>
               <p style="font-size:12px; color:var(--sc-text-secondary); margin-bottom:12px;">
-                Toda venta o adición de accesorios a crédito actualiza automáticamente el saldo deudor del cliente:
+                Cada venta a crédito y sus accesorios extras se suman automáticamente en la cuenta del cliente:
               </p>
               <div id="deudas-cards-container" style="display:flex; flex-direction:column; gap:12px;"></div>
             </div>
@@ -431,41 +422,41 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- MÓDULO 3: ALISTADO Y VERIFICACIÓN DE DESPACHO (ROL: ALMACENERO)     -->
+      <!-- 3. PREPARACIÓN DE PEDIDOS Y ENTREGAS                                -->
       <!-- =================================================================== -->
       <section id="mod-despacho" class="module-view">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-title">PEDIDOS EN COLA ALMACÉN</div>
-            <div class="kpi-value" id="kpi-desp-pendientes">1 En Alistado</div>
-            <div class="kpi-sub">Con Boleta emitida por Jefe de Ventas</div>
+            <div class="kpi-title">PEDIDOS POR ENTREGAR</div>
+            <div class="kpi-value" id="kpi-desp-pendientes">1 En preparación</div>
+            <div class="kpi-sub">Con boleta ya pagada o aprobada</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">VERIFICACIÓN CAJAS & TONO</div>
-            <div class="kpi-value" id="kpi-desp-check">5 / 6 Ítems OK</div>
-            <div class="kpi-sub">Exige 100% coincidencia antes de cargar</div>
+            <div class="kpi-title">REVISIÓN DE CAJAS Y COLOR</div>
+            <div class="kpi-value" id="kpi-desp-check">5 / 6 Revisados</div>
+            <div class="kpi-sub">Todo debe coincidir antes de cargar</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">PEDIDOS DESPACHADOS</div>
-            <div class="kpi-value" id="kpi-desp-completados">1 Despachado</div>
-            <div class="kpi-sub">0 errores de color o entregas incompletas</div>
+            <div class="kpi-title">PEDIDOS YA ENTREGADOS</div>
+            <div class="kpi-value" id="kpi-desp-completados">1 Entregado</div>
+            <div class="kpi-sub">Sin errores de cantidad ni de color</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">SINCRONIZACIÓN DE ANEXOS</div>
-            <div class="kpi-value">Tiempo Real</div>
-            <div class="kpi-sub">Accesorios de Caja reflejados al instante</div>
+            <div class="kpi-title">ACCESORIOS DE CAJA</div>
+            <div class="kpi-value">Actualizados</div>
+            <div class="kpi-sub">Aparecen aquí apenas Caja los agrega</div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
             <div class="card-title">
-              <span>1. Orden de Alistado y Verificación Caja por Caja / Tono contra Boleta (CUS: Alistar y Verificar Despacho de Pedido)</span>
+              <span>1. Revisión Caja por Caja y Color contra la Boleta</span>
             </div>
-            <div style="display:flex; gap:10px; align-items:center;">
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
               <select id="desp-pedido-select" class="form-control" onchange="renderDispatchChecklist()"></select>
-              <button class="btn btn-secondary btn-sm" onclick="verifyAllDispatchItems()">✓ Marcar Todos Verificados</button>
-              <button class="btn btn-primary" id="btn-confirm-dispatch" onclick="confirmarDespachoPedido()">🚚 Confirmar Carga a Vehículo y Despachar</button>
+              <button class="btn btn-secondary btn-sm" onclick="verifyAllDispatchItems()">✓ Marcar todo revisado</button>
+              <button class="btn btn-primary" id="btn-confirm-dispatch" onclick="confirmarDespachoPedido()">🚚 Confirmar Entrega al Vehículo</button>
             </div>
           </div>
 
@@ -475,14 +466,14 @@
             <table>
               <thead>
                 <tr>
-                  <th>Código / Producto en Boleta</th>
-                  <th>Origen</th>
-                  <th>Color / Tono / Lote Exigido</th>
-                  <th>Cant. Boleta</th>
-                  <th>Cant. Preparada</th>
-                  <th>Check Cajas Exactas</th>
-                  <th>Check Color / Lote</th>
-                  <th>Estado Verificación</th>
+                  <th>Producto de la Boleta</th>
+                  <th>Tipo</th>
+                  <th>Color y Lote que debe salir</th>
+                  <th>Pedido</th>
+                  <th>Listas en Almacén</th>
+                  <th>¿Cantidad exacta?</th>
+                  <th>¿Mismo color/lote?</th>
+                  <th>Estado</th>
                 </tr>
               </thead>
               <tbody id="desp-checklist-tbody"></tbody>
@@ -492,73 +483,72 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- MÓDULO 4: RECEPCIÓN DE MERCADERÍA Y COSTEO USD → PEN (ALMACENERO)   -->
+      <!-- 4. INGRESO DE MERCADERÍA Y CONVERSIÓN DE PRECIOS                    -->
       <!-- =================================================================== -->
       <section id="mod-recepcion" class="module-view">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-title">TIPO DE CAMBIO VIGENTE</div>
-            <div class="kpi-value" id="kpi-rec-tc">S/ 3.75 / USD</div>
-            <div class="kpi-sub">Obligatorio para mercadería importada</div>
+            <div class="kpi-title">TIPO DE CAMBIO DE HOY</div>
+            <div class="kpi-value" id="kpi-rec-tc">S/ 3.75 por Dólar</div>
+            <div class="kpi-sub">Se usa para productos importados</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">MARGEN COMERCIAL CONFIG.</div>
-            <div class="kpi-value" id="kpi-rec-margen">+ 35.0%</div>
-            <div class="kpi-sub">Recálculo automático de precio de venta</div>
+            <div class="kpi-title">GANANCIA CONFIGURADA</div>
+            <div class="kpi-value" id="kpi-rec-margen">+ 35%</div>
+            <div class="kpi-sub">Calcula el nuevo precio de venta</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">LOTES INGRESADOS</div>
-            <div class="kpi-value" id="kpi-rec-lotes">2 Recepciones</div>
-            <div class="kpi-sub">Incremento transaccional inmediato</div>
+            <div class="kpi-title">INGRESOS REGISTRADOS</div>
+            <div class="kpi-value" id="kpi-rec-lotes">2 Ingresos</div>
+            <div class="kpi-sub">Se suman al inventario de inmediato</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">TRAZABILIDAD COSTEO (ON3)</div>
-            <div class="kpi-value">100% Exacto</div>
-            <div class="kpi-sub">Conversión USD → PEN auditable</div>
+            <div class="kpi-title">PRECIOS ACTUALIZADOS</div>
+            <div class="kpi-value">Automático</div>
+            <div class="kpi-sub">Listos para vender en tienda</div>
           </div>
         </div>
 
         <div class="grid-2col">
-          <!-- Registrar Ingreso de Mercadería + Calcular Precio con Tipo de Cambio -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">1. Registrar Ingreso de Mercadería y Costeo con Tipo de Cambio</div>
-              <span class="badge badge-info">«extend» Conversión USD → PEN</span>
+              <div class="card-title">1. Registrar Mercadería que Llega al Almacén</div>
+              <span class="badge badge-info">Convierte Dólares a Soles</span>
             </div>
             <div class="form-grid" style="margin-bottom: 14px;">
               <div class="form-group">
-                <label for="ing-prov-select">Proveedor Válido (Nacional / Extranjero)</label>
+                <label for="ing-prov-select">Proveedor que entrega</label>
                 <select id="ing-prov-select" class="form-control" onchange="onChangeIngresoProveedor()"></select>
               </div>
               <div class="form-group">
-                <label for="ing-prod-select">Producto Recepcionado</label>
+                <label for="ing-prod-select">Producto recibido</label>
                 <select id="ing-prod-select" class="form-control" onchange="updateIngresoCalcPreview()"></select>
               </div>
               <div class="form-group">
-                <label for="ing-lote">Código de Lote / Tono Recibido</label>
+                <label for="ing-lote">Número de Lote / Tono</label>
                 <input type="text" id="ing-lote" class="form-control" value="L-412" />
               </div>
               <div class="form-group">
-                <label for="ing-cajas">Unidades / Cajas Recibidas</label>
+                <label for="ing-cajas">¿Cuántas cajas llegaron?</label>
                 <input type="number" id="ing-cajas" class="form-control" value="120" min="1" step="1" oninput="updateIngresoCalcPreview()" />
               </div>
               <div class="form-group">
-                <label for="ing-moneda">Moneda de Compra</label>
+                <label for="ing-moneda">Moneda de compra</label>
                 <select id="ing-moneda" class="form-control" onchange="updateIngresoCalcPreview()">
-                  <option value="USD">USD ($ Dólares - Importación)</option>
-                  <option value="PEN">PEN (S/ Soles - Compra Nacional)</option>
+                  <option value="USD">Dólares (Producto Importado)</option>
+                  <option value="PEN">Soles (Producto Nacional)</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="ing-costo">Costo Unitario de Compra (por m² o und.)</label>
+                <label for="ing-costo">Costo de compra (por m² o unidad)</label>
                 <input type="number" id="ing-costo" class="form-control" value="11.80" min="0.1" step="0.1" oninput="updateIngresoCalcPreview()" />
               </div>
               <div class="form-group">
-                <label for="ing-tc">Tipo de Cambio del Día (PEN / USD)</label>
+                <label for="ing-tc">Tipo de Cambio del Día (S/ por $)</label>
                 <input type="number" id="ing-tc" class="form-control" value="3.75" min="0.01" step="0.01" oninput="updateIngresoCalcPreview()" />
               </div>
               <div class="form-group">
-                <label for="ing-margen">Margen Comercial (%)</label>
+                <label for="ing-margen">Porcentaje de ganancia (%)</label>
                 <input type="number" id="ing-margen" class="form-control" value="35" min="1" step="1" oninput="updateIngresoCalcPreview()" />
               </div>
             </div>
@@ -567,16 +557,15 @@
 
             <div style="margin-top: 14px; display:flex; justify-content:flex-end;">
               <button class="btn btn-primary" onclick="registrarIngresoMercaderia()">
-                + Registrar Ingreso, Actualizar Stock y Precio en Catálogo
+                + Guardar Ingreso y Actualizar Precios
               </button>
             </div>
           </div>
 
-          <!-- Historial de Ingresos de Mercadería -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">2. Historial de Recepciones y Conversiones</div>
-              <span class="badge badge-success">Stock Sincronizado</span>
+              <div class="card-title">2. Últimos Ingresos Registrados</div>
+              <span class="badge badge-success">Inventario al día</span>
             </div>
             <div class="table-container">
               <table>
@@ -584,10 +573,10 @@
                   <tr>
                     <th>N° Ingreso</th>
                     <th>Proveedor</th>
-                    <th>Producto / Lote</th>
+                    <th>Producto y Lote</th>
                     <th>Cajas</th>
-                    <th>Costo Orig.</th>
-                    <th>Precio Venta (PEN)</th>
+                    <th>Costo</th>
+                    <th>Nuevo Precio Venta</th>
                   </tr>
                 </thead>
                 <tbody id="ing-history-tbody"></tbody>
@@ -598,26 +587,25 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- MÓDULO 5: CATÁLOGO DE PRODUCTOS Y PROVEEDORES (ROL: ALMACENERO)     -->
+      <!-- 5. PRODUCTOS Y PROVEEDORES                                          -->
       <!-- =================================================================== -->
       <section id="mod-catalogo" class="module-view">
         <div class="grid-2col">
-          <!-- Mantener Productos y Catálogo -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">1. Maestro de Productos y Catálogo (CUS: Mantener Productos y Catálogo)</div>
-              <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Nuevo Producto en Catálogo</button>
+              <div class="card-title">1. Productos en Tienda</div>
+              <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Agregar Nuevo Producto</button>
             </div>
             <div class="table-container">
               <table>
                 <thead>
                   <tr>
                     <th>Código</th>
-                    <th>Descripción</th>
-                    <th>Color / Tono / Lote</th>
-                    <th>m² / Caja</th>
-                    <th>Precio Venta Caja</th>
-                    <th>Stock Real</th>
+                    <th>Nombre del Producto</th>
+                    <th>Color y Lote</th>
+                    <th>Rinde por Caja</th>
+                    <th>Precio por Caja</th>
+                    <th>En Almacén</th>
                     <th>Estado</th>
                   </tr>
                 </thead>
@@ -626,19 +614,18 @@
             </div>
           </div>
 
-          <!-- Mantener Proveedores -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">2. Cartera de Proveedores (CUS: Mantener Proveedores)</div>
-              <button class="btn btn-secondary btn-sm" onclick="openSupplierModal()">+ Nuevo Proveedor</button>
+              <div class="card-title">2. Proveedores Registrados</div>
+              <button class="btn btn-secondary btn-sm" onclick="openSupplierModal()">+ Agregar Proveedor</button>
             </div>
             <div class="table-container">
               <table>
                 <thead>
                   <tr>
-                    <th>RUC / Tax ID</th>
-                    <th>Razón Social</th>
-                    <th>Origen / País</th>
+                    <th>RUC / Código</th>
+                    <th>Empresa Proveedora</th>
+                    <th>Origen</th>
                     <th>Moneda</th>
                   </tr>
                 </thead>
@@ -650,49 +637,48 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- MÓDULO 6: REPORTES GERENCIALES E INCIDENCIAS (ROL: GERENTE)         -->
+      <!-- 6. REPORTES DE LA TIENDA Y ATENCIÓN DE RECLAMOS                     -->
       <!-- =================================================================== -->
       <section id="mod-gerencia" class="module-view">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-title">ON1: REDUCCIÓN QUIEBRES STOCK</div>
-            <div class="kpi-value">-94.2% Logrado</div>
-            <div class="kpi-sub">Meta ON1: -90% cotizaciones perdidas a 2027</div>
+            <div class="kpi-title">MENOS VENTAS PERDIDAS</div>
+            <div class="kpi-value">94% menos</div>
+            <div class="kpi-sub">Al revisar disponibilidad en vivo</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">ON2: EXACTITUD DESPACHO & CRÉDITO</div>
-            <div class="kpi-value">100% Sin Errores</div>
-            <div class="kpi-sub">Meta ON2: 0 errores de color y 0 omisiones crédito</div>
+            <div class="kpi-title">ENTREGAS SIN ERRORES</div>
+            <div class="kpi-value">100% exactas</div>
+            <div class="kpi-sub">Sin cajas faltantes ni cobros olvidados</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">ON3: CONCILIACIÓN STOCK & USD</div>
-            <div class="kpi-value">100% Exactitud</div>
-            <div class="kpi-sub">Meta ON3: Inventario vs ventas y costeo USD</div>
+            <div class="kpi-title">INVENTARIO CUADRADO</div>
+            <div class="kpi-value">100% al día</div>
+            <div class="kpi-sub">Lo que dice el sistema coincide con almacén</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">VENTAS ACUMULADAS (PEN)</div>
+            <div class="kpi-title">VENTAS TOTALES</div>
             <div class="kpi-value" id="kpi-ger-ventas">S/ 6,437.40</div>
-            <div class="kpi-sub" id="kpi-ger-ventas-sub">Contado vs Crédito auditado</div>
+            <div class="kpi-sub" id="kpi-ger-ventas-sub">Contado y crédito consolidados</div>
           </div>
         </div>
 
         <div class="grid-2col">
-          <!-- 1. Conciliación de Stock vs Comprobantes -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">1. Auditoría de Conciliación de Stock vs Comprobantes (CUS: Generar Reportes)</div>
-              <button class="btn btn-secondary btn-sm" onclick="exportGerenciaCSV()">⬇ Exportar Reporte CSV (&lt; 3s)</button>
+              <div class="card-title">1. Control de Inventario vs Ventas Realizadas</div>
+              <button class="btn btn-secondary btn-sm" onclick="exportGerenciaCSV()">⬇ Descargar Reporte (Excel / CSV)</button>
             </div>
             <div class="table-container">
               <table>
                 <thead>
                   <tr>
-                    <th>Código / Producto</th>
+                    <th>Producto</th>
                     <th>Lote Actual</th>
-                    <th>Salidas en Boletas</th>
-                    <th>Saldo Físico Almacén</th>
-                    <th>Precio Caja (PEN)</th>
-                    <th>Auditoría</th>
+                    <th>Vendido en Boletas</th>
+                    <th>Queda en Almacén</th>
+                    <th>Precio Caja</th>
+                    <th>Control</th>
                   </tr>
                 </thead>
                 <tbody id="ger-conciliacion-tbody"></tbody>
@@ -700,37 +686,35 @@
             </div>
           </div>
 
-          <!-- 2. Motivos Frecuentes de Cotizaciones Canceladas -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">2. Motivos de Cotizaciones Canceladas</div>
+              <div class="card-title">2. ¿Por qué se cancelaron cotizaciones?</div>
               <span class="badge badge-info" id="ger-can-count">4 Registros</span>
             </div>
             <div id="ger-cancelaciones-list" style="display:flex; flex-direction:column; gap:10px;"></div>
           </div>
         </div>
 
-        <!-- 3. Gestionar Quejas e Incidencias de Pedidos -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">3. Gestión de Quejas e Incidencias de Pedidos (CUS: Gestionar Quejas e Incidencias — Actor: Cliente / Gerente)</div>
-            <span class="badge badge-success">Trazabilidad Auditable 100%</span>
+            <div class="card-title">3. Atención de Reclamos y Soluciones de Pedidos</div>
+            <span class="badge badge-success">Seguimiento completo</span>
           </div>
           <div class="form-grid" style="margin-bottom: 14px;">
             <div class="form-group">
-              <label for="inc-pedido-select">Pedido / Boleta Afectada</label>
+              <label for="inc-pedido-select">Pedido o Boleta del Cliente</label>
               <select id="inc-pedido-select" class="form-control"></select>
             </div>
             <div class="form-group">
-              <label for="inc-tipo-input">Motivo del Reclamo / Disconformidad</label>
-              <input type="text" id="inc-tipo-input" class="form-control" placeholder="Ej. Reposición de 1 caja por rotura o tono..." />
+              <label for="inc-tipo-input">¿Qué ocurrió con el pedido?</label>
+              <input type="text" id="inc-tipo-input" class="form-control" placeholder="Ej. Se rompió 1 caja al descargar..." />
             </div>
             <div class="form-group">
-              <label for="inc-accion-input">Acción Correctiva / Orden de Regularización</label>
-              <input type="text" id="inc-accion-input" class="form-control" placeholder="Ej. Orden de Regularización a Almacén..." />
+              <label for="inc-accion-input">Solución aplicada</label>
+              <input type="text" id="inc-accion-input" class="form-control" placeholder="Ej. Se enviará 1 caja de reposición..." />
             </div>
             <div class="form-group" style="justify-content: flex-end;">
-              <button class="btn btn-primary" onclick="registrarIncidenciaPedido()">+ Registrar Incidencia y Orden</button>
+              <button class="btn btn-primary" onclick="registrarIncidenciaPedido()">+ Registrar Reclamo y Solución</button>
             </div>
           </div>
 
@@ -738,12 +722,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>ID Incidencia</th>
+                  <th>Código</th>
                   <th>Fecha</th>
                   <th>Pedido / Boleta</th>
                   <th>Cliente</th>
-                  <th>Reclamo Reportado</th>
-                  <th>Acción Correctiva</th>
+                  <th>Problema Reportado</th>
+                  <th>Solución</th>
                   <th>Estado</th>
                   <th>Acción</th>
                 </tr>
@@ -756,28 +740,28 @@
     </main>
   </div>
 
-  <!-- MODAL: MANTENER / NUEVO CLIENTE -->
+  <!-- VENTANA: NUEVO CLIENTE -->
   <div class="modal-backdrop" id="modal-client">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">CUS: Mantener Cliente («extend» de Registrar Pedido)</div>
+        <div class="modal-title">Registrar Nuevo Cliente</div>
         <button class="modal-close" onclick="closeModal('modal-client')">&times;</button>
       </div>
       <div class="form-grid" style="margin-bottom: 14px;">
         <div class="form-group">
-          <label for="mcli-doc">DNI o RUC (Único y Válido)</label>
+          <label for="mcli-doc">DNI o RUC</label>
           <input type="text" id="mcli-doc" class="form-control" placeholder="Ej. 20609988771" />
         </div>
         <div class="form-group">
-          <label for="mcli-nombre">Nombre o Razón Social</label>
+          <label for="mcli-nombre">Nombre Completo o Empresa</label>
           <input type="text" id="mcli-nombre" class="form-control" placeholder="Ej. Constructora Santa Catalina SAC" />
         </div>
         <div class="form-group">
-          <label for="mcli-tel">Teléfono</label>
+          <label for="mcli-tel">Teléfono / Celular</label>
           <input type="text" id="mcli-tel" class="form-control" placeholder="+51 999 888 777" />
         </div>
         <div class="form-group">
-          <label for="mcli-credito">Línea de Crédito Autorizada (PEN)</label>
+          <label for="mcli-credito">Límite de Crédito Permitido (S/)</label>
           <input type="number" id="mcli-credito" class="form-control" value="10000" min="0" step="500" />
         </div>
       </div>
@@ -788,78 +772,78 @@
     </div>
   </div>
 
-  <!-- MODAL: NUEVO PRODUCTO EN CATÁLOGO -->
+  <!-- VENTANA: NUEVO PRODUCTO -->
   <div class="modal-backdrop" id="modal-product">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">CUS: Mantener Productos y Catálogo</div>
+        <div class="modal-title">Agregar Nuevo Producto a la Tienda</div>
         <button class="modal-close" onclick="closeModal('modal-product')">&times;</button>
       </div>
       <div class="form-grid" style="margin-bottom: 14px;">
         <div class="form-group">
-          <label for="mprod-cod">Código del Producto</label>
+          <label for="mprod-cod">Código</label>
           <input type="text" id="mprod-cod" class="form-control" placeholder="Ej. POR-ONI-60" />
         </div>
         <div class="form-group">
-          <label for="mprod-desc">Descripción / Modelo</label>
+          <label for="mprod-desc">Nombre y Medida</label>
           <input type="text" id="mprod-desc" class="form-control" placeholder="Ej. Porcelanato Ónix Perla 60x120 cm" />
         </div>
         <div class="form-group">
-          <label for="mprod-color">Color / Tono</label>
+          <label for="mprod-color">Color o Tono</label>
           <input type="text" id="mprod-color" class="form-control" placeholder="Ej. Perla Brillante" />
         </div>
         <div class="form-group">
-          <label for="mprod-lote">Lote Inicial</label>
+          <label for="mprod-lote">Lote</label>
           <input type="text" id="mprod-lote" class="form-control" value="L-601" />
         </div>
         <div class="form-group">
-          <label for="mprod-m2">Rendimiento (m² por Caja)</label>
+          <label for="mprod-m2">¿Cuántos m² trae cada caja?</label>
           <input type="number" id="mprod-m2" class="form-control" value="1.44" min="0.1" step="0.01" />
         </div>
         <div class="form-group">
-          <label for="mprod-precio">Precio Venta por Caja (PEN)</label>
+          <label for="mprod-precio">Precio de Venta por Caja (S/)</label>
           <input type="number" id="mprod-precio" class="form-control" value="110.00" min="1" step="0.5" />
         </div>
         <div class="form-group">
-          <label for="mprod-stock">Stock Inicial (Cajas)</label>
+          <label for="mprod-stock">Cantidad inicial en almacén</label>
           <input type="number" id="mprod-stock" class="form-control" value="50" min="0" step="1" />
         </div>
         <div class="form-group">
-          <label for="mprod-tipo">Tipo de Ítem</label>
+          <label for="mprod-tipo">Tipo de producto</label>
           <select id="mprod-tipo" class="form-control">
-            <option value="false">Revestimiento / Porcelanato / Cerámico</option>
-            <option value="true">Accesorio Complementario (Pegamento/Fragua)</option>
+            <option value="false">Piso / Pared (Cerámico o Porcelanato)</option>
+            <option value="true">Accesorio (Pegamento, Fragua, Crucetas)</option>
           </select>
         </div>
       </div>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button class="btn btn-secondary" onclick="closeModal('modal-product')">Cancelar</button>
-        <button class="btn btn-primary" onclick="guardarNuevoProducto()">Registrar en Catálogo</button>
+        <button class="btn btn-primary" onclick="guardarNuevoProducto()">Guardar Producto</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: NUEVO PROVEEDOR -->
+  <!-- VENTANA: NUEVO PROVEEDOR -->
   <div class="modal-backdrop" id="modal-supplier">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">CUS: Mantener Proveedores (Nacionales y Extranjeros)</div>
+        <div class="modal-title">Agregar Nuevo Proveedor</div>
         <button class="modal-close" onclick="closeModal('modal-supplier')">&times;</button>
       </div>
       <div class="form-grid" style="margin-bottom: 14px;">
         <div class="form-group">
-          <label for="mprov-doc">RUC o Tax ID</label>
-          <input type="text" id="mprov-doc" class="form-control" placeholder="Ej. 20554433221 o TAX-8812" />
+          <label for="mprov-doc">RUC o Código de Empresa</label>
+          <input type="text" id="mprov-doc" class="form-control" placeholder="Ej. 20554433221" />
         </div>
         <div class="form-group">
-          <label for="mprov-razon">Razón Social</label>
-          <input type="text" id="mprov-razon" class="form-control" placeholder="Ej. Importadora Cerámica Ibérica SL" />
+          <label for="mprov-razon">Nombre de la Empresa</label>
+          <input type="text" id="mprov-razon" class="form-control" placeholder="Ej. Cerámicas del Sur S.A." />
         </div>
         <div class="form-group">
-          <label for="mprov-origen">Origen</label>
+          <label for="mprov-origen">¿Dónde está ubicado?</label>
           <select id="mprov-origen" class="form-control">
-            <option value="Nacional">Nacional (Perú - PEN)</option>
-            <option value="Extranjero">Extranjero (Importación - USD)</option>
+            <option value="Nacional">En Perú (Compra en Soles)</option>
+            <option value="Extranjero">En el Extranjero (Importación en Dólares)</option>
           </select>
         </div>
         <div class="form-group">
@@ -874,17 +858,17 @@
     </div>
   </div>
 
-  <!-- MODAL: VISTA PREVIA DE BOLETA DE VENTA -->
+  <!-- VENTANA: BOLETA DE VENTA -->
   <div class="modal-backdrop" id="modal-boleta">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="boleta-modal-title">Comprobante de Venta — SaniCenter</div>
+        <div class="modal-title" id="boleta-modal-title">Boleta de Venta — SaniCenter</div>
         <button class="modal-close" onclick="closeModal('modal-boleta')">&times;</button>
       </div>
       <div id="boleta-modal-body"></div>
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
         <button class="btn btn-secondary" onclick="closeModal('modal-boleta')">Cerrar</button>
-        <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir Comprobante</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir Boleta</button>
       </div>
     </div>
   </div>

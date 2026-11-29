@@ -1,5 +1,5 @@
-// Lógica de Negocio Interactiva — Sistema Web SaniCenter
-const STORAGE_KEY = "SANICENTER_DB_V1";
+// Lógica principal del Sistema Web SaniCenter (lenguaje claro para cualquier usuario)
+const STORAGE_KEY = "SANICENTER_DB_V2";
 
 let db = loadDB();
 let currentDraftItems = [
@@ -49,7 +49,7 @@ function resetSeedData() {
   db = JSON.parse(JSON.stringify(window.SANICENTER_SEED));
   saveDB();
   initAllViews();
-  showToast("Datos ficticios de SaniCenter restaurados correctamente.");
+  showToast("Se reiniciaron todos los datos de ejemplo correctamente.");
 }
 
 function showToast(msg, isError = false) {
@@ -72,64 +72,64 @@ function nowStr() {
 }
 
 // =========================================================================
-// NAVEGACIÓN Y CAMBIO DE ROL (ACTORES DEL SISTEMA)
+// NAVEGACIÓN Y PERFILES DE USUARIO
 // =========================================================================
 const MODULE_META = {
   "mod-cotizaciones": {
-    title: "Gestión de Cotizaciones y Pedidos en Tienda",
-    subtitle: "CUS: Registrar Pedido • Consultar/Mantener Cliente • Consultar Catálogo y Stock • Diseño Personalizado • Cancelación",
+    title: "Cotizaciones y Pedidos en Tienda",
+    subtitle: "Prepara cotizaciones con cálculo automático de cajas, registra clientes, guarda diseños a medida o anota cancelaciones.",
     role: "Vendedor"
   },
   "mod-caja": {
-    title: "Emisión de Comprobantes, Accesorios Complementarios y Créditos",
-    subtitle: "CUS: Registrar Venta y Emitir Comprobante • Buscar Cotización • Agregar Accesorios a Pedido • Registrar Deuda a Crédito",
+    title: "Caja, Boletas de Venta y Créditos",
+    subtitle: "Convierte cotizaciones en boletas, agrega accesorios de último momento al mismo pedido y lleva el control de lo que deben los clientes.",
     role: "Jefe de Ventas"
   },
   "mod-despacho": {
-    title: "Alistado y Verificación de Despacho contra Boleta de Venta",
-    subtitle: "CUS: Alistar y Verificar Despacho de Pedido • Buscar Pedido • Actualizar Estado de Preparación",
+    title: "Preparación de Pedidos y Entregas",
+    subtitle: "Revisa caja por caja que la cantidad y el color coincidan con la boleta antes de cargar al vehículo del cliente.",
     role: "Almacenero"
   },
   "mod-recepcion": {
-    title: "Recepción de Mercadería y Costeo con Tipo de Cambio (USD → PEN)",
-    subtitle: "CUS: Registrar Ingreso de Mercadería • «extend» Calcular Precio de Venta con Tipo de Cambio",
+    title: "Ingreso de Mercadería y Precios",
+    subtitle: "Registra los productos que llegan de proveedores, convierte precios de dólares a soles y actualiza el precio de venta automáticamente.",
     role: "Almacenero"
   },
   "mod-catalogo": {
-    title: "Maestro de Catálogo de Productos (m²/Caja) y Cartera de Proveedores",
-    subtitle: "CUS: Mantener Productos y Catálogo • Mantener Proveedores Nacionales y Extranjeros",
+    title: "Lista de Productos y Proveedores",
+    subtitle: "Administra los cerámicos, porcelanatos y accesorios disponibles en tienda, además de tus proveedores nacionales y extranjeros.",
     role: "Almacenero"
   },
   "mod-gerencia": {
-    title: "Reportes Gerenciales, Auditoría de Stock y Quejas / Incidencias",
-    subtitle: "CUS: Generar Reportes de Ventas, Stock y Cancelaciones • Gestionar Quejas e Incidencias de Pedidos",
+    title: "Reportes de la Tienda y Atención de Reclamos",
+    subtitle: "Consulta tus ventas, verifica que el inventario coincida con las boletas, revisa por qué se cancelaron cotizaciones y atiende reclamos.",
     role: "Gerente"
   }
 };
 
 const ROLE_INFO = {
   "Vendedor": {
-    tag: "ROL ACTIVO: VENDEDOR",
+    tag: "USUARIO ACTUAL: VENDEDOR",
     user: "Carlos Mendoza (Sala de Ventas)",
-    obj: "ON1: Reducir 90% cotizaciones perdidas y quiebres de stock en tiempo real.",
+    obj: "Atiende clientes en tienda, calcula cajas exactas y verifica productos disponibles al instante.",
     defaultModule: "mod-cotizaciones"
   },
   "Jefe de Ventas": {
-    tag: "ROL ACTIVO: JEFE DE VENTAS",
+    tag: "USUARIO ACTUAL: JEFE DE VENTAS",
     user: "Laura Salvatierra (Caja y Créditos)",
-    obj: "ON2: Eliminar 100% omisiones de créditos en accesorios y emitir boleta única.",
+    obj: "Emite boletas únicas, suma accesorios adicionales al mismo pedido y controla las cuentas por cobrar.",
     defaultModule: "mod-caja"
   },
   "Almacenero": {
-    tag: "ROL ACTIVO: ALMACENERO",
+    tag: "USUARIO ACTUAL: ALMACENERO",
     user: "Jorge Quispe (Almacén Central)",
-    obj: "ON2 & ON3: 100% exactitud en alistado de cajas/tono y costeo de importación USD.",
+    obj: "Revisa cajas y tonos antes de entregar al cliente y registra la mercadería que llega cada día.",
     defaultModule: "mod-despacho"
   },
   "Gerente": {
-    tag: "ROL ACTIVO: GERENTE GENERAL",
+    tag: "USUARIO ACTUAL: GERENTE GENERAL",
     user: "Ing. Roberto Paredes (Gerencia)",
-    obj: "Auditoría integral de conciliación de inventario, ventas, créditos y cancelaciones.",
+    obj: "Supervisa las ventas, revisa que el inventario esté cuadrado y da solución a los reclamos.",
     defaultModule: "mod-gerencia"
   }
 };
@@ -159,7 +159,7 @@ function onRoleChange(roleName) {
   updateRoleCard(roleName);
   const info = ROLE_INFO[roleName];
   if (info) switchModule(info.defaultModule, false);
-  showToast(`Vista cambiada al Actor: ${roleName}`);
+  showToast(`Ahora estás viendo el sistema como: ${roleName}`);
 }
 
 function updateRoleCard(roleName) {
@@ -182,10 +182,9 @@ function updateSidebarBadges() {
 }
 
 // =========================================================================
-// MÓDULO 1: COTIZACIONES Y PEDIDOS (VENDEDOR)
+// 1. COTIZACIONES Y PEDIDOS EN TIENDA
 // =========================================================================
 function renderModule1() {
-  // Clients dropdown
   const cliSel = document.getElementById("cot-client-select");
   const prevCli = cliSel.value || db.clientes[0]?.id;
   cliSel.innerHTML = db.clientes
@@ -194,13 +193,12 @@ function renderModule1() {
   if (prevCli && db.clientes.some((c) => c.id === prevCli)) cliSel.value = prevCli;
   onSelectQuotationClient();
 
-  // Products dropdown
   const prodSel = document.getElementById("cot-prod-select");
   const prevProd = prodSel.value || db.productos[0]?.codigo;
   prodSel.innerHTML = db.productos
     .map(
       (p) =>
-        `<option value="${p.codigo}">[${p.codigo}] ${p.descripcion} • Lote ${p.lote} (${p.color}) • Stock: ${p.stockDisponible} cj • ${fmtMoney(p.precioVentaCaja)}/cj</option>`
+        `<option value="${p.codigo}">${p.descripcion} • Color ${p.color} (${p.lote}) • Quedan ${p.stockDisponible} • ${fmtMoney(p.precioVentaCaja)}</option>`
     )
     .join("");
   if (prevProd && db.productos.some((p) => p.codigo === prevProd)) prodSel.value = prevProd;
@@ -217,11 +215,11 @@ function onSelectQuotationClient() {
   if (!cli) return;
   document.getElementById("cot-client-doc").value = cli.documento;
   document.getElementById("cot-client-phone").value = cli.telefono;
-  document.getElementById("client-type-badge").textContent = `Cliente ${cli.tipo} Activo`;
+  document.getElementById("client-type-badge").textContent = `Cliente ${cli.tipo}`;
 
   const disp = Math.max(0, cli.lineaCredito - cli.deudaActual);
   document.getElementById("kpi-cot-credito").textContent = fmtMoney(disp);
-  document.getElementById("kpi-cot-credito-sub").textContent = `Línea: ${fmtMoney(cli.lineaCredito)} • Deuda: ${fmtMoney(cli.deudaActual)}`;
+  document.getElementById("kpi-cot-credito-sub").textContent = `Límite: ${fmtMoney(cli.lineaCredito)} • Debe: ${fmtMoney(cli.deudaActual)}`;
 }
 
 function updateQuotationCalcPreview() {
@@ -233,26 +231,23 @@ function updateQuotationCalcPreview() {
   const banner = document.getElementById("cot-calc-preview");
   const label = document.getElementById("cot-qty-label");
 
-  let areaConDesp = val;
-  let cajas = 1;
   if (prod.esAccesorio) {
-    label.textContent = "Cantidad Requerida (Bolsas / Und.)";
-    cajas = Math.ceil(val);
-    areaConDesp = cajas;
+    label.textContent = "Cantidad (Bolsas / Unidades)";
+    const cajas = Math.ceil(val);
     banner.innerHTML = `
-      <span>Accesorio: <strong>${cajas} unidades/bolsas</strong> × ${fmtMoney(prod.precioVentaCaja)} = <strong>${fmtMoney(cajas * prod.precioVentaCaja)}</strong></span>
+      <span>Se agregarán <strong>${cajas} unidades</strong> × ${fmtMoney(prod.precioVentaCaja)} = <strong>${fmtMoney(cajas * prod.precioVentaCaja)}</strong></span>
       <span class="badge ${prod.stockDisponible >= cajas ? "badge-success" : "badge-danger"}">
-        ${prod.stockDisponible >= cajas ? `Stock Real: ${prod.stockDisponible} disp.` : `Stock Insuficiente (${prod.stockDisponible} disp.)`}
+        ${prod.stockDisponible >= cajas ? `Hay ${prod.stockDisponible} disponibles` : `Solo quedan ${prod.stockDisponible} en tienda`}
       </span>`;
   } else {
-    label.textContent = "Área Neta Requerida (m²)";
-    areaConDesp = +(val * 1.10).toFixed(2);
-    cajas = Math.ceil(areaConDesp / prod.m2PorCaja);
+    label.textContent = "Metros cuadrados (m²)";
+    const areaConDesp = +(val * 1.10).toFixed(2);
+    const cajas = Math.ceil(areaConDesp / prod.m2PorCaja);
     const sub = cajas * prod.precioVentaCaja;
     banner.innerHTML = `
-      <span>Cálculo (+10% desp.): ${val.toFixed(2)} m² → <strong>${areaConDesp.toFixed(2)} m²</strong> ÷ ${prod.m2PorCaja} m²/caja = <strong>${cajas} cajas completas</strong> (${fmtMoney(sub)})</span>
+      <span>Con +10% por cortes: ${val.toFixed(2)} m² → <strong>${areaConDesp.toFixed(2)} m²</strong> = <strong>${cajas} cajas completas</strong> (${fmtMoney(sub)})</span>
       <span class="badge ${prod.stockDisponible >= cajas ? "badge-success" : "badge-danger"}">
-        ${prod.stockDisponible >= cajas ? `Stock Real: ${prod.stockDisponible} cajas disp.` : `Alerta: Solo ${prod.stockDisponible} cajas en stock`}
+        ${prod.stockDisponible >= cajas ? `Hay ${prod.stockDisponible} cajas disponibles` : `Aviso: Solo quedan ${prod.stockDisponible} cajas`}
       </span>`;
   }
 }
@@ -263,7 +258,7 @@ function addItemToCurrentQuotation() {
   if (!prod) return;
   const val = parseFloat(document.getElementById("cot-area-input").value) || 0;
   if (val <= 0) {
-    showToast("Ingrese un área o cantidad válida mayor a 0.", true);
+    showToast("Ingresa una medida o cantidad mayor a 0.", true);
     return;
   }
 
@@ -310,7 +305,7 @@ function removeDraftItem(idx) {
 function renderDraftQuotationTable() {
   const tbody = document.getElementById("cot-draft-tbody");
   if (currentDraftItems.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--sc-text-muted);">Agregue productos del catálogo para calcular la cotización.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--sc-text-muted);">Agrega productos de la tienda para calcular la cotización.</td></tr>`;
   } else {
     tbody.innerHTML = currentDraftItems
       .map((item, idx) => {
@@ -319,13 +314,13 @@ function renderDraftQuotationTable() {
         const ok = stock >= item.cajas;
         return `
           <tr>
-            <td><strong>${item.codigo}</strong> • ${item.descripcion}</td>
+            <td><strong>${item.descripcion}</strong><br/><small style="color:var(--sc-text-secondary);">${item.codigo}</small></td>
             <td>${item.color} • <span class="badge badge-info">${item.lote}</span></td>
-            <td><span class="badge ${ok ? "badge-success" : "badge-warning"}">${stock} disp.</span></td>
+            <td><span class="badge ${ok ? "badge-success" : "badge-warning"}">${stock} en tienda</span></td>
             <td>${prod?.esAccesorio ? "Accesorio" : `${item.areaConDesperdicio.toFixed(2)} m²`}</td>
             <td><strong style="color:var(--sc-brand-primary);">${item.cajas} cajas</strong></td>
             <td><strong>${fmtMoney(item.subtotal)}</strong></td>
-            <td><button class="btn btn-danger btn-sm" onclick="removeDraftItem(${idx})">✕</button></td>
+            <td><button class="btn btn-danger btn-sm" onclick="removeDraftItem(${idx})" title="Quitar">✕</button></td>
           </tr>`;
       })
       .join("");
@@ -338,7 +333,7 @@ function renderDraftQuotationTable() {
   document.getElementById("cot-draft-total-label").textContent = `TOTAL: ${fmtMoney(total)}`;
   document.getElementById("kpi-cot-total").textContent = fmtMoney(total);
   document.getElementById("kpi-cot-area").textContent = `${totalArea.toFixed(2)} m² (${totalBoxes} Cajas)`;
-  document.getElementById("kpi-cot-vigentes").textContent = `${db.cotizaciones.filter((c) => c.estado === "Vigente").length} Vigentes`;
+  document.getElementById("kpi-cot-vigentes").textContent = `${db.cotizaciones.filter((c) => c.estado === "Vigente").length} Activas`;
 }
 
 function calcCustomDesignArea() {
@@ -354,21 +349,21 @@ function calcCustomDesignArea() {
 function applyCustomDesignToQuotation() {
   const { largo, ancho, areaNeta } = calcCustomDesignArea();
   if (largo <= 0 || ancho <= 0) {
-    showToast("Regla de Negocio: Las medidas de largo y ancho deben ser mayores a 0.", true);
+    showToast("El largo y el ancho deben ser mayores a 0.", true);
     return;
   }
-  const estilo = document.getElementById("dis-estilo").value.trim() || "Diseño Personalizado";
-  const boceto = document.getElementById("dis-boceto").value.trim() || "Boceto #B-25";
+  const estilo = document.getElementById("dis-estilo").value.trim() || "Diseño a medida";
+  const boceto = document.getElementById("dis-boceto").value.trim() || "Dibujo #B-25";
 
   currentDraftCustomDesign = { largo, ancho, areaNeta, estilo, boceto };
   document.getElementById("cot-area-input").value = areaNeta;
   updateQuotationCalcPreview();
-  showToast(`Diseño Personalizado (${areaNeta.toFixed(2)} m² • ${boceto}) vinculado a la cotización.`);
+  showToast(`Listo: Se aplicaron ${areaNeta.toFixed(2)} m² (${boceto}) a tu cotización.`);
 }
 
 function saveNewQuotation() {
   if (currentDraftItems.length === 0) {
-    showToast("Agregue al menos un producto antes de emitir la cotización.", true);
+    showToast("Agrega al menos un producto antes de guardar la cotización.", true);
     return;
   }
   const cliId = document.getElementById("cot-client-select").value;
@@ -396,7 +391,7 @@ function saveNewQuotation() {
   currentDraftCustomDesign = null;
   saveDB();
   renderModule1();
-  showToast(`Cotización ${numero} emitida por ${fmtMoney(total)} y enviada a Caja.`);
+  showToast(`Cotización ${numero} guardada por ${fmtMoney(total)} y enviada a Caja.`);
 }
 
 function renderQuotationsList() {
@@ -408,17 +403,18 @@ function renderQuotationsList() {
 
   tbody.innerHTML = filtered
     .map((c) => {
+      const estadoLabel = c.estado === "Vigente" ? "Lista para Caja" : c.estado === "Facturada" ? "Ya vendida" : "Cancelada";
       const badgeClass =
         c.estado === "Vigente" ? "badge-info" : c.estado === "Facturada" ? "badge-success" : "badge-danger";
       const disStr = c.disenoPersonalizado
         ? `<span class="badge badge-brand">${c.disenoPersonalizado.areaNeta} m² • ${c.disenoPersonalizado.boceto}</span>`
-        : `<span style="color:var(--sc-text-muted);">Estándar</span>`;
+        : `<span style="color:var(--sc-text-muted);">Normal</span>`;
       const actionBtns =
         c.estado === "Vigente"
-          ? `<button class="btn btn-primary btn-sm" onclick="irAFacturarCotizacion('${c.numero}')">Ir a Caja →</button>`
+          ? `<button class="btn btn-primary btn-sm" onclick="irAFacturarCotizacion('${c.numero}')">Cobrar en Caja →</button>`
           : c.estado === "Cancelada"
-          ? `<button class="btn btn-secondary btn-sm" onclick="reactivarCotizacion('${c.numero}')">↺ Reactivar</button>`
-          : `<span class="badge badge-success">✓ Boleta Emitida</span>`;
+          ? `<button class="btn btn-secondary btn-sm" onclick="reactivarCotizacion('${c.numero}')">↺ Volver a activar</button>`
+          : `<span class="badge badge-success">✓ Con boleta</span>`;
       return `
         <tr>
           <td><strong>${c.numero}</strong></td>
@@ -427,29 +423,28 @@ function renderQuotationsList() {
           <td>${disStr}</td>
           <td>${c.modalidadPago}</td>
           <td><strong>${fmtMoney(c.total)}</strong></td>
-          <td><span class="badge ${badgeClass}">${c.estado}</span></td>
+          <td><span class="badge ${badgeClass}">${estadoLabel}</span></td>
           <td>${actionBtns}</td>
         </tr>`;
     })
     .join("");
 
-  // Populate cancellation select
   const canSel = document.getElementById("can-cot-select");
   const vigentes = db.cotizaciones.filter((c) => c.estado === "Vigente");
   canSel.innerHTML = vigentes.length
     ? vigentes.map((c) => `<option value="${c.numero}">${c.numero} — ${c.clienteNombre} (${fmtMoney(c.total)})</option>`).join("")
-    : `<option value="">No hay cotizaciones vigentes</option>`;
+    : `<option value="">No hay cotizaciones activas</option>`;
 }
 
 function cancelSelectedQuotation() {
   const num = document.getElementById("can-cot-select").value;
   const motivo = document.getElementById("can-motivo-select").value;
   if (!num) {
-    showToast("Seleccione una cotización vigente.", true);
+    showToast("Elige primero una cotización activa.", true);
     return;
   }
   if (!motivo) {
-    showToast("Regla de Negocio: Es obligatorio tipificar el motivo de cancelación.", true);
+    showToast("Por favor elige el motivo por el cual el cliente canceló.", true);
     return;
   }
   const cot = db.cotizaciones.find((c) => c.numero === num);
@@ -470,7 +465,7 @@ function cancelSelectedQuotation() {
 
   saveDB();
   renderModule1();
-  showToast(`Cotización ${num} marcada como Cancelada con motivo registrado.`);
+  showToast(`La cotización ${num} quedó marcada como Cancelada.`);
 }
 
 function reactivarCotizacion(num) {
@@ -479,7 +474,7 @@ function reactivarCotizacion(num) {
   cot.estado = "Vigente";
   saveDB();
   renderModule1();
-  showToast(`Cotización ${num} reactivada como Vigente.`);
+  showToast(`Cotización ${num} activada nuevamente.`);
 }
 
 function irAFacturarCotizacion(num) {
@@ -490,7 +485,7 @@ function irAFacturarCotizacion(num) {
 }
 
 // =========================================================================
-// MÓDULO 2: CAJA, COMPROBANTES, ACCESORIOS Y CRÉDITOS (JEFE DE VENTAS)
+// 2. CAJA, BOLETAS DE VENTA Y CRÉDITOS
 // =========================================================================
 function renderModule2() {
   const vigentes = db.cotizaciones.filter((c) => c.estado === "Vigente");
@@ -498,29 +493,27 @@ function renderModule2() {
   const prev = cotSel.value;
   cotSel.innerHTML = vigentes.length
     ? vigentes.map((c) => `<option value="${c.numero}">${c.numero} — ${c.clienteNombre} (${fmtMoney(c.total)} • ${c.modalidadPago})</option>`).join("")
-    : `<option value="">-- No hay cotizaciones pendientes de facturar --</option>`;
+    : `<option value="">-- No hay cotizaciones pendientes por cobrar --</option>`;
   if (prev && vigentes.some((c) => c.numero === prev)) cotSel.value = prev;
   onSelectCajaQuotation();
 
-  // Active orders for accessory annexation
   const pedSel = document.getElementById("acc-pedido-select");
   const prevPed = pedSel.value;
   pedSel.innerHTML = db.pedidos
-    .map((p) => `<option value="${p.numero}">${p.numero} (Boleta ${p.boletaCompleta}) — ${p.clienteNombre} [${p.estadoPreparacion}]</option>`)
+    .map((p) => `<option value="${p.numero}">${p.numero} (Boleta ${p.boletaCompleta}) — ${p.clienteNombre}</option>`)
     .join("");
   if (prevPed && db.pedidos.some((p) => p.numero === prevPed)) pedSel.value = prevPed;
 
   const accSel = document.getElementById("acc-prod-select");
   accSel.innerHTML = db.productos
     .filter((p) => p.esAccesorio)
-    .map((p) => `<option value="${p.codigo}">${p.descripcion} (${p.color} • Stock: ${p.stockDisponible}) — ${fmtMoney(p.precioVentaCaja)}</option>`)
+    .map((p) => `<option value="${p.codigo}">${p.descripcion} (${p.color} • Quedan ${p.stockDisponible}) — ${fmtMoney(p.precioVentaCaja)}</option>`)
     .join("");
 
   renderSelectedOrderForAccessory();
   renderVentasHistory();
   renderDeudasCards();
 
-  // KPIs
   const totalFact = db.ventas.reduce((a, v) => a + v.total, 0);
   const totalAcc = db.ventas.reduce((a, v) => a + (v.montoAccesorios || 0), 0);
   const totalDeu = db.deudas.reduce((a, d) => a + d.saldo, 0);
@@ -535,12 +528,11 @@ function onSelectCajaQuotation() {
   const preview = document.getElementById("caja-cot-preview");
   const cot = db.cotizaciones.find((c) => c.numero === num);
   if (!cot) {
-    preview.innerHTML = `<div class="banner banner-info">Seleccione o emita una cotización vigente en el Módulo 1 para facturarla en Caja.</div>`;
+    preview.innerHTML = `<div class="banner banner-info">Crea una cotización en la sección 1 para poder cobrarla y emitir su boleta aquí.</div>`;
     return;
   }
   document.getElementById("caja-modalidad").value = cot.modalidadPago;
 
-  // Real-time stock check
   let stockOk = true;
   const checksHtml = cot.items
     .map((item) => {
@@ -548,18 +540,18 @@ function onSelectCajaQuotation() {
       const disp = prod ? prod.stockDisponible : 0;
       const ok = disp >= item.cajas;
       if (!ok) stockOk = false;
-      return `<span class="badge ${ok ? "badge-success" : "badge-danger"}">${item.codigo}: ${item.cajas} req. / ${disp} en almacén</span>`;
+      return `<span class="badge ${ok ? "badge-success" : "badge-danger"}">${item.descripcion.split(" ")[0]}: pide ${item.cajas} / hay ${disp}</span>`;
     })
     .join(" ");
 
   preview.innerHTML = `
     <div class="banner ${stockOk ? "banner-brand" : "banner-danger"}" style="margin-top:0;">
       <div>
-        <strong>Revalidación en Tiempo Real (${cot.numero}):</strong> Cliente <strong>${cot.clienteNombre}</strong> • Total: <strong>${fmtMoney(cot.total)}</strong>
+        <strong>Revisión antes de cobrar (${cot.numero}):</strong> Cliente <strong>${cot.clienteNombre}</strong> • Total: <strong>${fmtMoney(cot.total)}</strong>
         <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">${checksHtml}</div>
       </div>
       <span class="badge ${stockOk ? "badge-success" : "badge-danger"}">
-        ${stockOk ? "✓ Stock Real Verificado para Emitir Boleta" : "⚠ Quiebre de Stock Detectado (Bloqueado)"}
+        ${stockOk ? "✓ Todo disponible para emitir boleta" : "⚠ Faltan unidades en almacén"}
       </span>
     </div>`;
 }
@@ -568,20 +560,18 @@ function emitirBoletaDesdeCotizacion() {
   const num = document.getElementById("caja-cot-select").value;
   const cot = db.cotizaciones.find((c) => c.numero === num);
   if (!cot) {
-    showToast("No hay cotización seleccionada para emitir comprobante.", true);
+    showToast("No hay una cotización seleccionada para cobrar.", true);
     return;
   }
 
-  // Revalidate stock in real time
   for (const item of cot.items) {
     const prod = db.productos.find((p) => p.codigo === item.codigo);
     if (!prod || prod.stockDisponible < item.cajas) {
-      showToast(`Bloqueo por Regla de Negocio: Stock insuficiente para ${item.descripcion} (${prod ? prod.stockDisponible : 0} disponibles vs ${item.cajas} solicitadas).`, true);
+      showToast(`No se puede emitir la boleta: faltan cajas de ${item.descripcion} (solo quedan ${prod ? prod.stockDisponible : 0}).`, true);
       return;
     }
   }
 
-  // Atomic stock deduction
   for (const item of cot.items) {
     const prod = db.productos.find((p) => p.codigo === item.codigo);
     prod.stockDisponible -= item.cajas;
@@ -635,14 +625,13 @@ function emitirBoletaDesdeCotizacion() {
       cantidadPreparada: i.cajas,
       verificadoCajas: false,
       verificadoColor: false,
-      origen: "Cotización",
+      origen: "Pedido inicial",
       precioUnitario: i.precioUnitario,
       subtotal: i.subtotal
     }))
   };
   db.pedidos.unshift(nuevoPedido);
 
-  // If Crédito -> CUS: Registrar Deuda a Crédito
   if (modalidad === "Crédito") {
     db.correlativos.deuda += 1;
     const nuevaDeuda = {
@@ -667,7 +656,7 @@ function emitirBoletaDesdeCotizacion() {
   saveDB();
   renderModule2();
   verComprobanteModal(boletaCompleta);
-  showToast(`Boleta ${boletaCompleta} emitida, stock rebajado y Pedido ${pedidoNumero} enviado a Almacén.`);
+  showToast(`¡Boleta ${boletaCompleta} emitida! El pedido ${pedidoNumero} ya pasó a Almacén.`);
 }
 
 function renderSelectedOrderForAccessory() {
@@ -675,7 +664,7 @@ function renderSelectedOrderForAccessory() {
   const ped = db.pedidos.find((p) => p.numero === pedNum) || db.pedidos[0];
   const tbody = document.getElementById("caja-order-items-tbody");
   if (!ped) {
-    tbody.innerHTML = `<tr><td colspan="5">No hay pedidos activos.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5">No hay pedidos registrados.</td></tr>`;
     return;
   }
 
@@ -684,11 +673,11 @@ function renderSelectedOrderForAccessory() {
       (i) => `
       <tr>
         <td>
-          <span class="badge ${i.origen === "Cotización" ? "badge-info" : "badge-brand"}">${i.origen}</span>
+          <span class="badge ${i.origen === "Cotización" || i.origen === "Pedido inicial" ? "badge-info" : "badge-brand"}">${i.origen === "Cotización" ? "Pedido inicial" : i.origen === "Anexo Alistado" ? "Agregado luego" : i.origen}</span>
           <strong>${i.descripcion}</strong>
         </td>
         <td>${i.color} • ${i.lote}</td>
-        <td><span class="badge badge-success">Rebajado y Reservado</span></td>
+        <td><span class="badge badge-success">Separado en almacén</span></td>
         <td><strong>${i.cantidad} und/cj</strong></td>
         <td><strong>${fmtMoney(i.subtotal)}</strong></td>
       </tr>`
@@ -704,15 +693,14 @@ function anexarAccesorioAPedido() {
   const qty = parseInt(document.getElementById("acc-qty-input").value, 10) || 0;
 
   if (!ped || !prod || qty <= 0) {
-    showToast("Seleccione un pedido, un accesorio y una cantidad válida.", true);
+    showToast("Elige un pedido, un accesorio y una cantidad mayor a 0.", true);
     return;
   }
   if (prod.stockDisponible < qty) {
-    showToast(`Stock insuficiente del accesorio ${prod.descripcion} (${prod.stockDisponible} disponibles).`, true);
+    showToast(`No hay suficientes unidades de ${prod.descripcion} (solo quedan ${prod.stockDisponible}).`, true);
     return;
   }
 
-  // Deduct stock immediately
   prod.stockDisponible -= qty;
   const importeAnexo = +(qty * prod.precioVentaCaja).toFixed(2);
 
@@ -725,19 +713,17 @@ function anexarAccesorioAPedido() {
     cantidadPreparada: qty,
     verificadoCajas: false,
     verificadoColor: false,
-    origen: "Anexo Alistado",
+    origen: "Agregado luego",
     precioUnitario: prod.precioVentaCaja,
     subtotal: importeAnexo
   });
 
-  // Update unified Boleta de Venta
   const venta = db.ventas.find((v) => v.pedidoNumero === ped.numero);
   if (venta) {
     venta.montoAccesorios = +((venta.montoAccesorios || 0) + importeAnexo).toFixed(2);
     venta.total = +(venta.montoBase + venta.montoAccesorios).toFixed(2);
   }
 
-  // CUS: Registrar Deuda a Crédito («extend» de Agregar Accesorios)
   if (ped.modalidadPago === "Crédito") {
     const deuda = db.deudas.find((d) => d.pedidoNumero === ped.numero);
     if (deuda) {
@@ -753,8 +739,8 @@ function anexarAccesorioAPedido() {
   saveDB();
   renderModule2();
   showToast(
-    `Accesorio anexado a ${ped.numero} y Boleta ${ped.boletaCompleta} (+${fmtMoney(importeAnexo)})${
-      ped.modalidadPago === "Crédito" ? " y acumulado en Cuenta por Cobrar." : "."
+    `Se sumó ${prod.descripcion} (+${fmtMoney(importeAnexo)}) a la Boleta ${ped.boletaCompleta}${
+      ped.modalidadPago === "Crédito" ? " y a la cuenta por cobrar del cliente." : "."
     }`
   );
 }
@@ -770,9 +756,9 @@ function renderVentasHistory() {
         <td>${v.fechaEmision}</td>
         <td>${v.clienteNombre}</td>
         <td><span class="badge ${v.modalidadPago === "Crédito" ? "badge-warning" : "badge-success"}">${v.modalidadPago}</span></td>
-        <td>Base: ${fmtMoney(v.montoBase)}<br/><small style="color:var(--sc-brand-primary);">+ Acc: ${fmtMoney(v.montoAccesorios)}</small></td>
+        <td>Inicial: ${fmtMoney(v.montoBase)}<br/><small style="color:var(--sc-brand-primary);">+ Extras: ${fmtMoney(v.montoAccesorios)}</small></td>
         <td><strong>${fmtMoney(v.total)}</strong></td>
-        <td><button class="btn btn-secondary btn-sm" onclick="verComprobanteModal('${v.boletaCompleta}')">🧾 Ver Boleta</button></td>
+        <td><button class="btn btn-secondary btn-sm" onclick="verComprobanteModal('${v.boletaCompleta}')">🧾 Ver</button></td>
       </tr>`
     )
     .join("");
@@ -786,27 +772,27 @@ function renderDeudasCards() {
       <div class="summary-list">
         <div class="summary-row">
           <strong>${d.id} • Boleta ${d.boletaCompleta}</strong>
-          <span class="badge ${d.saldo > 0 ? "badge-warning" : "badge-success"}">${d.estado}</span>
+          <span class="badge ${d.saldo > 0 ? "badge-warning" : "badge-success"}">${d.saldo > 0 ? "Por cobrar" : "Pagada"}</span>
         </div>
         <div class="summary-row">
-          <span>Cliente Deudor:</span>
+          <span>Cliente:</span>
           <strong>${d.clienteNombre}</strong>
         </div>
         <div class="summary-row">
-          <span>Importe Base (Cotización):</span>
+          <span>Compra inicial:</span>
           <span>${fmtMoney(d.importeBase)}</span>
         </div>
         <div class="summary-row">
-          <span>+ Accesorios Anexados en Alistado:</span>
+          <span>+ Accesorios agregados después:</span>
           <strong style="color:var(--sc-brand-primary);">${fmtMoney(d.importeAccesorios)}</strong>
         </div>
         <div class="summary-row highlight">
-          <span>Saldo Pendiente por Cobrar:</span>
+          <span>Saldo que falta pagar:</span>
           <span>${fmtMoney(d.saldo)}</span>
         </div>
         ${
           d.saldo > 0
-            ? `<button class="btn btn-secondary btn-sm" style="margin-top:6px;" onclick="amortizarDeuda('${d.id}')">💳 Registrar Abono / Cancelar Deuda</button>`
+            ? `<button class="btn btn-secondary btn-sm" style="margin-top:6px;" onclick="amortizarDeuda('${d.id}')">💳 Marcar como Pagada</button>`
             : ""
         }
       </div>`
@@ -820,10 +806,10 @@ function amortizarDeuda(deudaId) {
   const cli = db.clientes.find((c) => c.id === d.clienteId);
   if (cli) cli.deudaActual = Math.max(0, +(cli.deudaActual - d.saldo).toFixed(2));
   d.saldo = 0;
-  d.estado = "Cancelada";
+  d.estado = "Pagada";
   saveDB();
   renderModule2();
-  showToast(`Deuda ${d.id} (${d.boletaCompleta}) pagada y línea de crédito liberada.`);
+  showToast(`La cuenta ${d.id} fue pagada y el cliente recuperó su crédito disponible.`);
 }
 
 function verComprobanteModal(boletaCompleta) {
@@ -831,13 +817,13 @@ function verComprobanteModal(boletaCompleta) {
   const p = db.pedidos.find((x) => x.boletaCompleta === boletaCompleta);
   if (!v || !p) return;
 
-  document.getElementById("boleta-modal-title").textContent = `BOLETA DE VENTA ELECTRÓNICA ${v.boletaCompleta}`;
+  document.getElementById("boleta-modal-title").textContent = `BOLETA DE VENTA ${v.boletaCompleta}`;
   const rowsHtml = p.items
     .map(
       (i) => `
       <tr>
-        <td>${i.codigo} — ${i.descripcion} <small>(${i.origen})</small></td>
-        <td>${i.color} / ${i.lote}</td>
+        <td>${i.descripcion}</td>
+        <td>${i.color} (${i.lote})</td>
         <td>${i.cantidad}</td>
         <td>${fmtMoney(i.precioUnitario)}</td>
         <td><strong>${fmtMoney(i.subtotal)}</strong></td>
@@ -847,37 +833,40 @@ function verComprobanteModal(boletaCompleta) {
 
   document.getElementById("boleta-modal-body").innerHTML = `
     <div class="summary-list" style="margin-bottom:14px;">
-      <div class="summary-row"><span>Empresa Emisora:</span><strong>SANICENTER S.A.C. (RUC: 20601122334)</strong></div>
-      <div class="summary-row"><span>Serie y Número:</span><strong>${v.boletaCompleta} (Pedido ${v.pedidoNumero})</strong></div>
-      <div class="summary-row"><span>Fecha de Emisión:</span><span>${v.fechaEmision}</span></div>
+      <div class="summary-row"><span>Tienda:</span><strong>SANICENTER S.A.C. (RUC: 20601122334)</strong></div>
+      <div class="summary-row"><span>Boleta y Pedido:</span><strong>${v.boletaCompleta} (${v.pedidoNumero})</strong></div>
+      <div class="summary-row"><span>Fecha:</span><span>${v.fechaEmision}</span></div>
       <div class="summary-row"><span>Cliente:</span><strong>${v.clienteNombre} (${v.clienteDoc})</strong></div>
-      <div class="summary-row"><span>Modalidad de Pago:</span><span class="badge badge-info">${v.modalidadPago}</span></div>
+      <div class="summary-row"><span>Forma de Pago:</span><span class="badge badge-info">${v.modalidadPago}</span></div>
     </div>
     <div class="table-container" style="margin-bottom:12px;">
       <table>
         <thead>
-          <tr><th>Descripción</th><th>Color / Lote</th><th>Cant.</th><th>P. Unit</th><th>Importe</th></tr>
+          <tr><th>Producto</th><th>Color / Lote</th><th>Cant.</th><th>Precio</th><th>Total</th></tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
       </table>
     </div>
     <div class="summary-list">
-      <div class="summary-row"><span>Monto Inicial Cotizado:</span><span>${fmtMoney(v.montoBase)}</span></div>
-      <div class="summary-row"><span>+ Accesorios Complementarios Anexados:</span><span>${fmtMoney(v.montoAccesorios)}</span></div>
-      <div class="summary-row highlight"><span>IMPORTE TOTAL DEL COMPROBANTE:</span><span>${fmtMoney(v.total)}</span></div>
+      <div class="summary-row"><span>Compra inicial:</span><span>${fmtMoney(v.montoBase)}</span></div>
+      <div class="summary-row"><span>+ Accesorios extra:</span><span>${fmtMoney(v.montoAccesorios)}</span></div>
+      <div class="summary-row highlight"><span>TOTAL A PAGAR:</span><span>${fmtMoney(v.total)}</span></div>
     </div>`;
 
   document.getElementById("modal-boleta").classList.add("open");
 }
 
 // =========================================================================
-// MÓDULO 3: ALISTADO Y VERIFICACIÓN DE DESPACHO (ALMACENERO)
+// 3. PREPARACIÓN DE PEDIDOS Y ENTREGAS
 // =========================================================================
 function renderModule3() {
   const sel = document.getElementById("desp-pedido-select");
   const prev = sel.value;
   sel.innerHTML = db.pedidos
-    .map((p) => `<option value="${p.numero}">${p.numero} • Boleta ${p.boletaCompleta} — ${p.clienteNombre} [${p.estadoPreparacion}]</option>`)
+    .map((p) => {
+      const st = p.estadoPreparacion === "Despachado" ? "Entregado" : "En preparación";
+      return `<option value="${p.numero}">${p.numero} • Boleta ${p.boletaCompleta} — ${p.clienteNombre} (${st})</option>`;
+    })
     .join("");
   if (prev && db.pedidos.some((p) => p.numero === prev)) sel.value = prev;
 
@@ -885,8 +874,8 @@ function renderModule3() {
 
   const pend = db.pedidos.filter((p) => p.estadoPreparacion !== "Despachado").length;
   const desp = db.pedidos.filter((p) => p.estadoPreparacion === "Despachado").length;
-  document.getElementById("kpi-desp-pendientes").textContent = `${pend} En Almacén / Alistado`;
-  document.getElementById("kpi-desp-completados").textContent = `${desp} Despachados`;
+  document.getElementById("kpi-desp-pendientes").textContent = `${pend} En preparación`;
+  document.getElementById("kpi-desp-completados").textContent = `${desp} Entregados`;
 }
 
 function renderDispatchChecklist() {
@@ -902,32 +891,33 @@ function renderDispatchChecklist() {
   const verifiedItems = ped.items.filter(
     (i) => i.verificadoCajas && i.verificadoColor && Number(i.cantidadPreparada) === Number(i.cantidad)
   ).length;
-  document.getElementById("kpi-desp-check").textContent = `${verifiedItems} / ${totalItems} Ítems OK`;
+  document.getElementById("kpi-desp-check").textContent = `${verifiedItems} de ${totalItems} Revisados`;
 
   const allOk = verifiedItems === totalItems;
   const isDespachado = ped.estadoPreparacion === "Despachado";
 
   if (isDespachado) {
     banner.className = "banner banner-brand";
-    banner.innerHTML = `<span>✓ Pedido <strong>${ped.numero}</strong> verificado sin diferencias y despachado al vehículo del cliente el <strong>${ped.fechaDespacho}</strong> por ${ped.responsableAlmacen}.</span><span class="badge badge-success">ESTADO: DESPACHADO</span>`;
+    banner.innerHTML = `<span>✓ El pedido <strong>${ped.numero}</strong> fue revisado completo y entregado al vehículo del cliente el <strong>${ped.fechaDespacho}</strong> por ${ped.responsableAlmacen}.</span><span class="badge badge-success">ENTREGADO</span>`;
     btn.disabled = true;
   } else if (allOk) {
     banner.className = "banner banner-brand";
-    banner.innerHTML = `<span>✓ Todos los ítems (${totalItems}/${totalItems}) coinciden en cantidad de cajas y código de color/lote contra la Boleta <strong>${ped.boletaCompleta}</strong>. Listo para cargar al vehículo.</span><span class="badge badge-success">VERIFICACIÓN COMPLETA</span>`;
+    banner.innerHTML = `<span>✓ ¡Todo revisado! Las cantidades y colores coinciden con la Boleta <strong>${ped.boletaCompleta}</strong>. Ya puedes confirmar la entrega al vehículo.</span><span class="badge badge-success">LISTO PARA ENTREGAR</span>`;
     btn.disabled = false;
   } else {
     banner.className = "banner banner-warning";
-    banner.innerHTML = `<span>⚠ Regla de Negocio: Ningún pedido puede cargarse al vehículo sin verificar cantidad exacta de cajas y coincidencia de color/lote en el 100% de ítems (${verifiedItems}/${totalItems} verificados).</span><span class="badge badge-warning">ESTADO: ${ped.estadoPreparacion.toUpperCase()}</span>`;
+    banner.innerHTML = `<span>⚠ Revisa y marca cada producto (${verifiedItems} de ${totalItems} listos) para asegurarte de que no falte ninguna caja ni cambie el color antes de entregar.</span><span class="badge badge-warning">FALTAN REVISAR</span>`;
     btn.disabled = true;
   }
 
   tbody.innerHTML = ped.items
     .map((item, idx) => {
       const itemOk = item.verificadoCajas && item.verificadoColor && Number(item.cantidadPreparada) === Number(item.cantidad);
+      const origTxt = item.origen === "Cotización" ? "Pedido inicial" : item.origen === "Anexo Alistado" ? "Agregado luego" : item.origen;
       return `
         <tr>
-          <td><strong>${item.codigo}</strong> • ${item.descripcion}</td>
-          <td><span class="badge ${item.origen === "Cotización" ? "badge-info" : "badge-brand"}">${item.origen}</span></td>
+          <td><strong>${item.descripcion}</strong><br/><small style="color:var(--sc-text-secondary);">${item.codigo}</small></td>
+          <td><span class="badge ${origTxt === "Pedido inicial" ? "badge-info" : "badge-brand"}">${origTxt}</span></td>
           <td><strong>${item.color}</strong> • Lote <span class="badge badge-info">${item.lote}</span></td>
           <td><strong>${item.cantidad} cajas/und</strong></td>
           <td>
@@ -939,19 +929,19 @@ function renderDispatchChecklist() {
             <label class="check-label">
               <input type="checkbox" ${item.verificadoCajas ? "checked" : ""} ${isDespachado ? "disabled" : ""}
                 onchange="toggleDispatchCheck('${ped.numero}', ${idx}, 'verificadoCajas', this.checked)" />
-              <span>Cajas Exactas</span>
+              <span>Sí, exactas</span>
             </label>
           </td>
           <td>
             <label class="check-label">
               <input type="checkbox" ${item.verificadoColor ? "checked" : ""} ${isDespachado ? "disabled" : ""}
                 onchange="toggleDispatchCheck('${ped.numero}', ${idx}, 'verificadoColor', this.checked)" />
-              <span>Tono ${item.lote} OK</span>
+              <span>Sí, lote ${item.lote}</span>
             </label>
           </td>
           <td>
             <span class="badge ${itemOk ? "badge-success" : "badge-warning"}">
-              ${itemOk ? "✓ Verificado OK" : "Pendiente Validar"}
+              ${itemOk ? "✓ Listo" : "Por revisar"}
             </span>
           </td>
         </tr>`;
@@ -989,7 +979,7 @@ function verifyAllDispatchItems() {
   ped.estadoPreparacion = "En Alistado";
   saveDB();
   renderDispatchChecklist();
-  showToast(`Todos los ítems de ${ped.numero} fueron verificados en cajas y tono/lote.`);
+  showToast(`Todos los productos del pedido ${ped.numero} fueron marcados como revisados.`);
 }
 
 function confirmarDespachoPedido() {
@@ -1000,28 +990,28 @@ function confirmarDespachoPedido() {
     (i) => i.verificadoCajas && i.verificadoColor && Number(i.cantidadPreparada) === Number(i.cantidad)
   );
   if (!allOk) {
-    showToast("Error: No se puede despachar mientras existan diferencias de cajas o color sin verificar.", true);
+    showToast("Primero revisa y marca todas las cajas y colores antes de confirmar la entrega.", true);
     return;
   }
   ped.estadoPreparacion = "Despachado";
   ped.fechaDespacho = nowStr();
   saveDB();
   renderModule3();
-  showToast(`Pedido ${ped.numero} (Boleta ${ped.boletaCompleta}) cargado al vehículo y marcado como DESPACHADO.`);
+  showToast(`¡Pedido ${ped.numero} entregado correctamente al vehículo del cliente!`);
 }
 
 // =========================================================================
-// MÓDULO 4: RECEPCIÓN DE MERCADERÍA Y COSTEO USD → PEN (ALMACENERO)
+// 4. INGRESO DE MERCADERÍA Y CONVERSIÓN DE PRECIOS
 // =========================================================================
 function renderModule4() {
   const provSel = document.getElementById("ing-prov-select");
   provSel.innerHTML = db.proveedores
-    .map((p) => `<option value="${p.id}">${p.documento} — ${p.razonSocial} (${p.origen} • ${p.moneda})</option>`)
+    .map((p) => `<option value="${p.id}">${p.razonSocial} (${p.pais} • ${p.moneda === "USD" ? "Dólares" : "Soles"})</option>`)
     .join("");
 
   const prodSel = document.getElementById("ing-prod-select");
   prodSel.innerHTML = db.productos
-    .map((p) => `<option value="${p.codigo}">[${p.codigo}] ${p.descripcion} (${p.m2PorCaja} m²/cj)</option>`)
+    .map((p) => `<option value="${p.codigo}">${p.descripcion} (${p.m2PorCaja} m²/caja)</option>`)
     .join("");
 
   document.getElementById("ing-tc").value = db.tipoCambioDia;
@@ -1030,9 +1020,9 @@ function renderModule4() {
   onChangeIngresoProveedor();
   renderIngresosHistory();
 
-  document.getElementById("kpi-rec-tc").textContent = `S/ ${Number(db.tipoCambioDia).toFixed(2)} / USD`;
+  document.getElementById("kpi-rec-tc").textContent = `S/ ${Number(db.tipoCambioDia).toFixed(2)} por Dólar`;
   document.getElementById("kpi-rec-margen").textContent = `+ ${db.margenImportacionPct}%`;
-  document.getElementById("kpi-rec-lotes").textContent = `${db.ingresos.length} Recepciones`;
+  document.getElementById("kpi-rec-lotes").textContent = `${db.ingresos.length} Ingresos`;
 }
 
 function onChangeIngresoProveedor() {
@@ -1060,12 +1050,12 @@ function updateIngresoCalcPreview() {
   const banner = document.getElementById("ing-calc-banner");
   if (moneda === "USD") {
     banner.innerHTML = `
-      <span><strong>«extend» Conversión USD → PEN:</strong> Costo $ ${costo.toFixed(2)} × T.C. S/ ${tc.toFixed(2)} = <strong>S/ ${costoPEN.toFixed(2)}/m²</strong> → Con +${margen}% margen: <strong>${fmtMoney(nuevoPrecioM2)}/m² (${fmtMoney(nuevoPrecioCaja)}/caja)</strong></span>
-      <span class="badge badge-brand">+${cajas} cajas al stock</span>`;
+      <span><strong>Cálculo de importación:</strong> $ ${costo.toFixed(2)} × S/ ${tc.toFixed(2)} = <strong>S/ ${costoPEN.toFixed(2)}/m²</strong> → Con +${margen}% de ganancia queda en <strong>${fmtMoney(nuevoPrecioM2)}/m² (${fmtMoney(nuevoPrecioCaja)} por caja)</strong></span>
+      <span class="badge badge-brand">+${cajas} cajas al almacén</span>`;
   } else {
     banner.innerHTML = `
-      <span><strong>Compra Nacional (PEN):</strong> Costo S/ ${costoPEN.toFixed(2)} → Con +${margen}% margen: <strong>${fmtMoney(nuevoPrecioM2)}/m² (${fmtMoney(nuevoPrecioCaja)}/caja)</strong></span>
-      <span class="badge badge-success">+${cajas} cajas al stock</span>`;
+      <span><strong>Compra nacional:</strong> Costo S/ ${costoPEN.toFixed(2)} → Con +${margen}% de ganancia queda en <strong>${fmtMoney(nuevoPrecioM2)}/m² (${fmtMoney(nuevoPrecioCaja)} por caja)</strong></span>
+      <span class="badge badge-success">+${cajas} cajas al almacén</span>`;
   }
 }
 
@@ -1082,11 +1072,11 @@ function registrarIngresoMercaderia() {
   const margen = parseFloat(document.getElementById("ing-margen").value) || 35;
 
   if (!prov || !prod || cajas <= 0 || costo <= 0) {
-    showToast("Verifique proveedor, producto, cantidad de cajas y costo unitario.", true);
+    showToast("Completa todos los datos de la mercadería recibida.", true);
     return;
   }
   if (moneda === "USD" && tc <= 0) {
-    showToast("Regla de Negocio: El tipo de cambio del día debe ser mayor a cero para importaciones.", true);
+    showToast("Ingresa el tipo de cambio del día (mayor a cero) para convertir los dólares.", true);
     return;
   }
 
@@ -1096,7 +1086,6 @@ function registrarIngresoMercaderia() {
   const nuevoPrecioM2 = +(costoPEN * (1 + margen / 100)).toFixed(2);
   const nuevoPrecioCaja = prod.esAccesorio ? nuevoPrecioM2 : +(nuevoPrecioM2 * prod.m2PorCaja).toFixed(2);
 
-  // Update product stock and price in catalog immediately
   prod.stockDisponible += cajas;
   prod.lote = lote;
   prod.precioVentaM2 = nuevoPrecioM2;
@@ -1123,7 +1112,7 @@ function registrarIngresoMercaderia() {
 
   saveDB();
   renderModule4();
-  showToast(`Ingreso ${numIng} registrado: +${cajas} cajas a ${prod.codigo} y precio actualizado a ${fmtMoney(nuevoPrecioCaja)}/caja.`);
+  showToast(`¡Listo! Se sumaron +${cajas} cajas de ${prod.descripcion} y su nuevo precio es ${fmtMoney(nuevoPrecioCaja)} por caja.`);
 }
 
 function renderIngresosHistory() {
@@ -1134,9 +1123,9 @@ function renderIngresosHistory() {
       <tr>
         <td><strong>${i.numero}</strong><br/><small style="color:var(--sc-text-secondary);">${i.fecha}</small></td>
         <td>${i.proveedorNombre}</td>
-        <td><strong>${i.codigoProducto}</strong> • Lote ${i.lote}<br/><small>${i.productoDescripcion}</small></td>
+        <td><strong>${i.productoDescripcion}</strong><br/><small>Lote ${i.lote}</small></td>
         <td><span class="badge badge-success">+${i.cantidadCajas} cj</span></td>
-        <td>${i.moneda === "USD" ? `$ ${i.costoUnitarioOrig.toFixed(2)} (T.C. ${i.tipoCambio})` : fmtMoney(i.costoUnitarioOrig)}<br/><small>Conv: ${fmtMoney(i.costoUnitarioPEN)}</small></td>
+        <td>${i.moneda === "USD" ? `$ ${i.costoUnitarioOrig.toFixed(2)} (T.C. ${i.tipoCambio})` : fmtMoney(i.costoUnitarioOrig)}<br/><small>En soles: ${fmtMoney(i.costoUnitarioPEN)}</small></td>
         <td><strong>${fmtMoney(i.nuevoPrecioVentaCaja)} / caja</strong><br/><small>${fmtMoney(i.nuevoPrecioVentaM2)} / m²</small></td>
       </tr>`
     )
@@ -1144,7 +1133,7 @@ function renderIngresosHistory() {
 }
 
 // =========================================================================
-// MÓDULO 5: CATÁLOGO DE PRODUCTOS Y PROVEEDORES (ALMACENERO)
+// 5. PRODUCTOS Y PROVEEDORES
 // =========================================================================
 function renderModule5() {
   const pTbody = document.getElementById("cat-productos-tbody");
@@ -1156,10 +1145,10 @@ function renderModule5() {
           <td><strong>${p.codigo}</strong></td>
           <td>${p.descripcion}</td>
           <td>${p.color} • <span class="badge badge-info">${p.lote}</span></td>
-          <td>${p.esAccesorio ? "Unidad / Bolsa" : `${p.m2PorCaja} m² / caja`}</td>
+          <td>${p.esAccesorio ? "Por unidad" : `${p.m2PorCaja} m² por caja`}</td>
           <td><strong>${fmtMoney(p.precioVentaCaja)}</strong></td>
-          <td><strong>${p.stockDisponible}</strong> <small>(Mín: ${p.stockMinimo})</small></td>
-          <td><span class="badge ${crit ? "badge-warning" : "badge-success"}">${crit ? "Stock Crítico" : "Disponible"}</span></td>
+          <td><strong>${p.stockDisponible}</strong> <small>(Mínimo: ${p.stockMinimo})</small></td>
+          <td><span class="badge ${crit ? "badge-warning" : "badge-success"}">${crit ? "Quedan pocos" : "Disponible"}</span></td>
         </tr>`;
     })
     .join("");
@@ -1172,14 +1161,14 @@ function renderModule5() {
         <td><strong>${pr.documento}</strong></td>
         <td>${pr.razonSocial}</td>
         <td><span class="badge ${pr.origen === "Extranjero" ? "badge-info" : "badge-brand"}">${pr.origen} (${pr.pais})</span></td>
-        <td><strong>${pr.moneda}</strong></td>
+        <td><strong>${pr.moneda === "USD" ? "Dólares" : "Soles"}</strong></td>
       </tr>`
     )
     .join("");
 }
 
 // =========================================================================
-// MÓDULO 6: REPORTES GERENCIALES E INCIDENCIAS (GERENTE / CLIENTE)
+// 6. REPORTES DE LA TIENDA Y ATENCIÓN DE RECLAMOS
 // =========================================================================
 function renderModule6() {
   const totalVentas = db.ventas.reduce((a, v) => a + v.total, 0);
@@ -1188,7 +1177,6 @@ function renderModule6() {
   document.getElementById("kpi-ger-ventas").textContent = fmtMoney(totalVentas);
   document.getElementById("kpi-ger-ventas-sub").textContent = `Contado: ${fmtMoney(ventasContado)} • Crédito: ${fmtMoney(ventasCredito)}`;
 
-  // 1. Conciliación Stock vs Boletas
   const concTbody = document.getElementById("ger-conciliacion-tbody");
   concTbody.innerHTML = db.productos
     .map((p) => {
@@ -1198,17 +1186,16 @@ function renderModule6() {
       }, 0);
       return `
         <tr>
-          <td><strong>${p.codigo}</strong> • ${p.descripcion}</td>
+          <td><strong>${p.descripcion}</strong><br/><small style="color:var(--sc-text-secondary);">${p.codigo}</small></td>
           <td><span class="badge badge-info">${p.lote}</span></td>
           <td>${salidasBoleta} cajas/und.</td>
           <td><strong>${p.stockDisponible} cajas/und.</strong></td>
           <td>${fmtMoney(p.precioVentaCaja)}</td>
-          <td><span class="badge badge-success">✓ 100% Conciliado</span></td>
+          <td><span class="badge badge-success">✓ Todo cuadra</span></td>
         </tr>`;
     })
     .join("");
 
-  // 2. Motivos de Cancelación
   document.getElementById("ger-can-count").textContent = `${db.cancelaciones.length} Registros`;
   const counts = {};
   for (const c of db.cancelaciones) {
@@ -1223,13 +1210,12 @@ function renderModule6() {
         <div class="summary-list">
           <div class="summary-row">
             <strong>${motivo}</strong>
-            <span class="badge badge-info">${cnt} cotiz. (${pct}%)</span>
+            <span class="badge badge-info">${cnt} veces (${pct}%)</span>
           </div>
         </div>`;
     })
     .join("");
 
-  // 3. Quejas e Incidencias
   const incPedSel = document.getElementById("inc-pedido-select");
   incPedSel.innerHTML = db.pedidos
     .map((p) => `<option value="${p.numero}">${p.numero} • Boleta ${p.boletaCompleta} (${p.clienteNombre})</option>`)
@@ -1246,12 +1232,12 @@ function renderModule6() {
         <td>${inc.cliente}</td>
         <td>${inc.tipo}</td>
         <td>${inc.accionCorrectiva}</td>
-        <td><span class="badge ${inc.estado === "Resuelta" ? "badge-success" : "badge-warning"}">${inc.estado}</span></td>
+        <td><span class="badge ${inc.estado === "Resuelta" ? "badge-success" : "badge-warning"}">${inc.estado === "Resuelta" ? "Solucionado" : "En atención"}</span></td>
         <td>
           ${
             inc.estado !== "Resuelta"
-              ? `<button class="btn btn-primary btn-sm" onclick="resolverIncidencia('${inc.id}')">✓ Cerrar Incidencia</button>`
-              : `<span style="color:var(--sc-text-muted); font-size:11px;">Cerrada</span>`
+              ? `<button class="btn btn-primary btn-sm" onclick="resolverIncidencia('${inc.id}')">✓ Marcar solucionado</button>`
+              : `<span style="color:var(--sc-text-muted); font-size:11px;">Listo</span>`
           }
         </td>
       </tr>`
@@ -1266,7 +1252,7 @@ function registrarIncidenciaPedido() {
   const accion = document.getElementById("inc-accion-input").value.trim();
 
   if (!ped || !tipo || !accion) {
-    showToast("Complete el motivo del reclamo y la orden de regularización vinculada al pedido.", true);
+    showToast("Escribe qué ocurrió con el pedido y la solución que se aplicará.", true);
     return;
   }
 
@@ -1288,7 +1274,7 @@ function registrarIncidenciaPedido() {
   document.getElementById("inc-accion-input").value = "";
   saveDB();
   renderModule6();
-  showToast(`Incidencia ${id} registrada y vinculada al Pedido ${ped.numero}.`);
+  showToast(`Reclamo ${id} registrado para el pedido ${ped.numero}.`);
 }
 
 function resolverIncidencia(id) {
@@ -1297,12 +1283,12 @@ function resolverIncidencia(id) {
   inc.estado = "Resuelta";
   saveDB();
   renderModule6();
-  showToast(`Incidencia ${id} marcada como Resuelta con trazabilidad completa.`);
+  showToast(`Reclamo ${id} marcado como solucionado.`);
 }
 
 function exportGerenciaCSV() {
   const rows = [
-    ["Codigo", "Producto", "Color", "Lote", "StockDisponible", "PrecioVentaCajaPEN"]
+    ["Codigo", "Producto", "Color", "Lote", "EnAlmacen", "PrecioPorCajaSoles"]
   ];
   db.productos.forEach((p) => {
     rows.push([p.codigo, `"${p.descripcion}"`, `"${p.color}"`, p.lote, p.stockDisponible, p.precioVentaCaja]);
@@ -1312,14 +1298,14 @@ function exportGerenciaCSV() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "Reporte_Conciliacion_Stock_SaniCenter.csv";
+  a.download = "Reporte_Inventario_SaniCenter.csv";
   a.click();
   URL.revokeObjectURL(url);
-  showToast("Reporte Gerencial de Stock y Conciliación exportado en CSV.");
+  showToast("Se descargó el reporte de inventario en formato Excel / CSV.");
 }
 
 // =========================================================================
-// MODALES DE MANTENIMIENTO (CLIENTES, PRODUCTOS, PROVEEDORES)
+// VENTANAS PARA AGREGAR CLIENTES, PRODUCTOS Y PROVEEDORES
 // =========================================================================
 function openClientModal() {
   document.getElementById("modal-client").classList.add("open");
@@ -1341,11 +1327,11 @@ function guardarNuevoCliente() {
   const credito = parseFloat(document.getElementById("mcli-credito").value) || 0;
 
   if (!doc || !nombre) {
-    showToast("Ingrese DNI/RUC y Nombre o Razón Social.", true);
+    showToast("Ingresa el DNI/RUC y el nombre del cliente.", true);
     return;
   }
   if (db.clientes.some((c) => c.documento === doc)) {
-    showToast("Advertencia de duplicidad: El DNI/RUC ya se encuentra registrado.", true);
+    showToast("Ese DNI o RUC ya está registrado en la lista de clientes.", true);
     return;
   }
 
@@ -1364,7 +1350,7 @@ function guardarNuevoCliente() {
   renderModule1();
   document.getElementById("cot-client-select").value = nuevo.id;
   onSelectQuotationClient();
-  showToast(`Cliente ${nombre} registrado exitosamente.`);
+  showToast(`¡Cliente ${nombre} guardado correctamente!`);
 }
 
 function guardarNuevoProducto() {
@@ -1378,11 +1364,11 @@ function guardarNuevoProducto() {
   const esAccesorio = document.getElementById("mprod-tipo").value === "true";
 
   if (!codigo || !descripcion || m2PorCaja <= 0) {
-    showToast("Complete código, descripción y m² por caja del producto.", true);
+    showToast("Completa el código, el nombre y los m² por caja del producto.", true);
     return;
   }
   if (db.productos.some((p) => p.codigo === codigo)) {
-    showToast("El código de producto ya existe en el catálogo.", true);
+    showToast("Ese código de producto ya existe en la tienda.", true);
     return;
   }
 
@@ -1403,7 +1389,7 @@ function guardarNuevoProducto() {
   saveDB();
   closeModal("modal-product");
   initAllViews();
-  showToast(`Producto ${codigo} registrado en el catálogo de SaniCenter.`);
+  showToast(`¡Producto ${descripcion} agregado a la tienda!`);
 }
 
 function guardarNuevoProveedor() {
@@ -1413,7 +1399,7 @@ function guardarNuevoProveedor() {
   const pais = document.getElementById("mprov-pais").value.trim() || "Perú";
 
   if (!documento || !razonSocial) {
-    showToast("Complete el RUC/Tax ID y Razón Social del proveedor.", true);
+    showToast("Completa el RUC/código y el nombre del proveedor.", true);
     return;
   }
 
@@ -1430,7 +1416,7 @@ function guardarNuevoProveedor() {
   saveDB();
   closeModal("modal-supplier");
   initAllViews();
-  showToast(`Proveedor ${razonSocial} (${origen}) registrado.`);
+  showToast(`¡Proveedor ${razonSocial} guardado!`);
 }
 
 function initAllViews() {
